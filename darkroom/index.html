@@ -55,7 +55,7 @@ addEventListener('load',()=>{if(!location.hash)scrollTo({top:0,behavior:'instant
 @media(min-width:620px){.room svg{stroke-width:1.5px}.room .in{stroke-width:1.1px}}
 @media(min-width:860px){.cap{bottom:calc(56px + 100lvh - 100svh)}.cap h1{font-size:clamp(100px,min(12vw,23svh),208px);max-width:5em;line-height:.94}.room p{font-size:22px}.says{bottom:auto}.vap{right:8%}}
 @media(orientation:landscape) and (max-height:520px){.cap{bottom:calc(16px + 100lvh - 100svh)}.says{bottom:auto}.cap h1{font-size:15.5svh;max-width:5em}.cap p{margin:8px 0 12px;font-size:16px}.cap .btn{min-height:44px}.says p{font-size:13.5svh;margin:0}.room h2{font-size:27svh}.room p{margin:4px 0 0}.room svg{max-width:300px;margin-top:8px}}
-.nogl .cap{text-shadow:0 0 24px #0a0603}
+.flat.one{-webkit-mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent)}.nogl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,var(--paper) 30%,var(--scrim) 42%,var(--clear) 64%);pointer-events:none}@media(min-width:860px){.nogl::before{background:linear-gradient(to top,var(--paper),var(--clear) 40%)}}.nogl header{z-index:3}
 </style>
 <section class="film" id="film"><div class="stick" id="stick">
 <canvas id="lens" role="img" aria-label="One warm light crosses the Fragrart bottle, beaded with running water, then a villa, a yacht, a chalet and a hotel at night"></canvas>
@@ -1154,7 +1154,7 @@ void main(){
   gl_FragColor=vec4(c+(grit(gl_FragCoord.xy)-.5)/170.,1.);
 }`,{alpha:false,antialias:false,powerPreference:'high-performance'})}catch(e){k=null}
 /* no WebGL, or the phone took it back: the same photographs, one over the other */
-const plain=()=>{if(flat)return;k=null;cv.style.display='none';stick.classList.add('nogl');flat=SRC.map((u,i)=>{const m=new Image();m.src=u;m.alt='';m.className='flat';m.style.objectPosition=FOC[i][0]*100+'% '+FOC[i][1]*100+'%';stick.insertBefore(m,cv);return m});ready=ready||performance.now()};
+const plain=()=>{if(flat)return;k=null;cv.style.display='none';stick.classList.add('nogl');flat=SRC.map((u,i)=>{const m=new Image();m.src=u;m.alt='';m.className=i?'flat':'flat one';m.style.objectPosition=FOC[i][0]*100+'% '+FOC[i][1]*100+'%';stick.insertBefore(m,cv);return m});if(vw)fit();ready=ready||performance.now()};
 if(k){
   k.curve();const put=SRC.map((_,i)=>k.slot('T'+i));
   picture(SRC[0]).then((m)=>{if(!k)return;put[0](m);ready=performance.now();wake();return SRC.slice(1).reduce((p,u,i)=>p.then(()=>picture(u)).then((m)=>{if(k)put[i+1](m)}),Promise.resolve())}).catch(plain);
@@ -1163,6 +1163,7 @@ if(k){
 const at=()=>clamp((scrollY-film.offsetTop)/Math.max(1,film.offsetHeight-stick.offsetHeight))*END;
 function fit(){vw=innerWidth;vh=stick.offsetHeight;const wide=vw/vh>.8,z=wide?vh*1.42/2576:Math.min(vw,vh*.62)/1438*1.04,ox=wide?718-vw*.7/z:718-vw/2/z,oy=wide?1290-vh*.5/z:1290-innerHeight*.35/z;
   trace.style.cssText=`left:${-ox*z}px;top:${-oy*z}px;width:${1438*z}px;height:${2576*z}px`;
+  if(flat){flat[0].style.cssText=trace.style.cssText+'object-fit:fill;opacity:'+(flat[0].style.opacity||0)}
   if(!k)return;const r=Math.min(devicePixelRatio||1,2)*q,W=Math.round(vw*r),H=Math.round(vh*r),u=(n,...v)=>k.gl['uniform'+v.length+'f'](k.u(n),...v);cv.width=W;cv.height=H;k.gl.viewport(0,0,W,H);u('S',W,H);u('Wide',wide?1:0);u('Side',wide||vw/z>1440?1:0);u('M0',1/z/r,1/z/r,ox,oy);
   SZ.forEach(([iw,ih],i)=>{if(!i)return;const c=Math.max(W/iw,H/ih);u('M'+i,1/c/iw,1/c/ih,(iw-W/c)*FOC[i][0]/iw,(ih-H/c)*FOC[i][1]/ih)})}
 addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(stick.offsetHeight-vh)>2){fit();wake()}});
@@ -1177,7 +1178,7 @@ function frame(t){raf=on&&!document.hidden?requestAnimationFrame(frame):0;const 
   const back=ss(1.02,1.45,s),L=(-1.7+1.42*a)+1.68*ss(0,1.02,s)-2.75*back+2.6*ss(1.42,2.6,s)+drag,dim=1-.72*ss(.72,1.15,s);
   if(k){const gl=k.gl,u=(n,v)=>gl.uniform1f(k.u(n),v);if(K<1)water.step(dt);u('L',L);u('K',K);u('Q',lx(K===n?n:n-1));u('Qn',lx(n));u('Dim',dim);u('Wake',calm&&ready?1:ss(900,2600,age));gl.uniform4fv(k.u('D'),water.D);gl.uniform3fv(k.u('W'),water.W);if(ready)k.draw();
     if(++frames>45&&q>.55){slow=slow*.95+(dt>.03?.05:0);if(slow>.6){q*=.8;slow=0;frames=0;fit()}}}
-  else if(flat)flat.forEach((m,i)=>m.style.opacity=i===0?dim*(ready?1:0):clamp(K-i+1));
+  else if(flat)flat.forEach((m,i)=>m.style.opacity=i===0?dim*(calm?1:ss(1300,3000,since))*(1-clamp(K)):clamp(K-i+1));
   show(first,(calm?1:ss(1300,2500,since))*(1-ss(.22,.62,s)));
   show(says,ss(.98,1.28,s)*(1-ss(A+.02,A+.3,s)));
   const w=clamp((s-1.38)/1.12)*words.length|0;if(w!==lit){words.forEach((e,i)=>{e.className=i<w?(i>=w-3&&w<words.length?'on':'was'):''});lit=w}
