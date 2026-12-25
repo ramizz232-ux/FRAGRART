@@ -71,7 +71,7 @@ addEventListener('load',()=>{if(!location.hash)scrollTo({top:0,behavior:'instant
 </div></section>
 <div id="veil" aria-hidden="true"></div>
 <style>
-.after{position:relative;z-index:2;background:var(--paper)}
+.after{overflow:clip;position:relative;z-index:2;background:var(--paper)}
 .craft{display:grid;gap:56px;padding-block:128px}.craft h2{font-size:clamp(56px,7vw,104px)}.craft .t p{margin-top:24px;max-width:44ch}
 @media(min-width:860px){.craft .t{display:grid;grid-template-columns:7fr 4fr;gap:72px;align-items:end}.craft .t p{margin:0 0 10px}}
 </style>
@@ -1213,7 +1213,8 @@ const okName=()=>nm.value.trim().length>1,okContact=()=>{const v=ct.value.trim()
 const check=()=>{const ok=okName()&&okContact();box.classList.toggle('ready',ok&&state==='sealed');if(ok){tell.textContent='Press and hold the seal to send your request.';tell.className=''}if(okName())nm.classList.remove('miss');if(okContact())ct.classList.remove('miss');return ok};
 nm.addEventListener('input',check);ct.addEventListener('input',check);nm.addEventListener('change',check);ct.addEventListener('change',check);
 function pose(t){
-  const W=set.clientWidth,H=set.clientHeight,s=Math.max(0,t),a=180*io(seg(t,.3,1.2)),rise=io(seg(t,1.05,2)),leave=io(seg(t,1.75,2.8));
+  // s stops with the fall: pieces no longer seen must not go on falling, or they stretch the page
+  const W=set.clientWidth,H=set.clientHeight,s=clamp(t,0,1.02),a=180*io(seg(t,.3,1.2)),rise=io(seg(t,1.05,2)),leave=io(seg(t,1.75,2.8));
   for(const[h,d]of[[L,-1],[R,1]]){h.style.transform=`translate(${d*(10*out(seg(s,0,.25))+34*s)}px,${Math.max(0,520*s*s-18*Math.sin(Math.min(1,s*4)*3.14))}px) rotate(${d*(7*out(seg(s,0,.2))+75*s*s)}deg)`;h.style.opacity=1-seg(s,.7,1)}
   for(const b of bits){b.e.style.transform=`translate(${b.x+b.vx*s}px,${b.y+b.vy*s+620*s*s}px) rotate(${b.r*s}deg)`;b.e.style.opacity=1-seg(s,.5,.95)}
   const flat=a<90;flap.style.visibility=flat?'visible':'hidden';lid.style.visibility=flat?'hidden':'visible';card.style.visibility=t>.3?'visible':'hidden';
