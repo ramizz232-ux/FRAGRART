@@ -42,7 +42,7 @@ h1{font-size:clamp(52px,min(17vw,9.4svh),84px);line-height:.96}.hero p{margin:12
 .say p{font:200 clamp(46px,min(8.2vw,15svh),124px)/1 var(--display);text-transform:uppercase;color:var(--ink);text-wrap:balance}
 .say .wrap{position:relative}.vap{position:absolute;right:-6%;top:0;height:100%;fill:none;stroke:var(--brass);stroke-width:1.2px;opacity:.55}.vap path{vector-effect:none;stroke-width:1.4}.vap path+path{opacity:.45}.js .vap path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--v,0))}@media(min-width:860px){.vap{right:8%}}
 .say span{transition:color .12s linear}.js .say span:not(.on){color:var(--dim)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pic path{opacity:0}.js .plate .d{stroke-dashoffset:0}.js .plate .far{opacity:1}.js .pause{height:0}.vap{display:none}.say{height:auto}.say .hold{position:static}.js .say span:not(.on){color:inherit}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pic path{opacity:0}.secret span{opacity:1;transform:none}.js .plate .d{stroke-dashoffset:0}.js .plate .far{opacity:1}.js .pause{height:0}.vap{display:none}.say{height:auto}.say .hold{position:static}.js .say span:not(.on){color:inherit}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <header><div class="wrap"><a class="logo" href="#top" aria-label="Fragrart, back to top"><svg viewBox="0 0 4007 945" aria-hidden="true"><path d="M74 705V0H542V112H215V297H521V408H215V705ZM644 705V215H778V334H768Q781 274 822 242Q863 210 931 205L971 202L980 319L902 326Q843 332 813 362Q784 392 784 446V705ZM1225 715Q1171 715 1129 695Q1087 674 1063 639Q1040 603 1040 559Q1040 505 1068 473Q1096 442 1159 428Q1221 414 1327 414H1378V489H1327Q1285 489 1255 492Q1226 496 1208 503Q1190 510 1181 522Q1173 535 1173 552Q1173 583 1195 602Q1216 622 1255 622Q1286 622 1310 608Q1334 593 1348 568Q1362 543 1362 510V395Q1362 348 1341 328Q1320 308 1270 308Q1229 308 1186 320Q1142 332 1098 358L1060 265Q1086 247 1122 234Q1158 220 1199 212Q1239 205 1275 205Q1349 205 1397 227Q1446 250 1469 295Q1493 341 1493 412V705H1364V604H1372Q1365 638 1345 663Q1325 688 1295 702Q1265 715 1225 715ZM1862 895Q1792 895 1732 880Q1671 865 1626 833L1664 738Q1691 755 1723 767Q1754 780 1787 785Q1819 791 1850 791Q1916 791 1948 761Q1981 730 1981 668V585H1990Q1975 634 1928 663Q1881 693 1822 693Q1756 693 1707 662Q1658 632 1631 577Q1604 522 1604 449Q1604 375 1631 321Q1658 266 1707 235Q1756 205 1822 205Q1883 205 1929 234Q1975 264 1989 312H1981V215H2116V652Q2116 732 2087 787Q2058 841 2001 868Q1944 895 1862 895ZM1861 589Q1916 589 1948 551Q1980 514 1980 449Q1980 383 1948 346Q1916 309 1861 309Q1807 309 1775 346Q1743 383 1743 449Q1743 514 1775 551Q1807 589 1861 589ZM2255 705V215H2389V334H2379Q2392 274 2433 242Q2474 210 2542 205L2582 202L2591 319L2513 326Q2454 332 2424 362Q2395 392 2395 446V705ZM2836 715Q2782 715 2740 695Q2698 674 2674 639Q2651 603 2651 559Q2651 505 2679 473Q2707 442 2770 428Q2832 414 2938 414H2989V489H2938Q2896 489 2866 492Q2837 496 2819 503Q2801 510 2792 522Q2784 535 2784 552Q2784 583 2806 602Q2827 622 2866 622Q2897 622 2921 608Q2945 593 2959 568Q2973 543 2973 510V395Q2973 348 2952 328Q2931 308 2881 308Q2840 308 2797 320Q2753 332 2709 358L2671 265Q2697 247 2733 234Q2769 220 2810 212Q2850 205 2886 205Q2960 205 3008 227Q3057 250 3080 295Q3104 341 3104 412V705H2975V604H2983Q2976 638 2956 663Q2936 688 2906 702Q2876 715 2836 715ZM3241 705V215H3375V334H3365Q3378 274 3419 242Q3460 210 3528 205L3568 202L3577 319L3499 326Q3440 332 3410 362Q3381 392 3381 446V705ZM3891 715Q3790 715 3740 666Q3691 616 3691 519V318H3597V215H3691V70H3829V215H3975V318H3829V512Q3829 558 3849 580Q3869 602 3914 602Q3927 602 3942 599Q3957 596 3974 592L3994 693Q3975 703 3946 709Q3918 715 3891 715Z"/></svg></a><a class="link" href="#contact">Contact</a></div></header>
@@ -90,14 +90,20 @@ form .btn{margin-top:16px;width:100%}#reply{min-height:3.2em;margin-top:20px}
 .fig.build .plan g path{animation:lay .9s calc(var(--i)*70ms) cubic-bezier(.5,0,.2,1) both}
 .fig.build .trace{animation:lay 2.6s 1s cubic-bezier(.6,0,.2,1) both}@keyframes lay{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .contact h2{font-size:clamp(60px,18.6vw,190px);text-transform:lowercase;line-height:.92}
+.contact .wrap{position:relative}.contact h2{line-height:1.04}
+.stage .sg-liquid{fill:var(--brass);stroke:none;opacity:0;transition:opacity .6s}.stage .sg-level{fill:none;stroke:var(--brass);stroke-width:1.5px;opacity:0;transition:opacity .6s}
+.stage.poured .sg-liquid{opacity:.09}.stage.poured .sg-level{opacity:.85}.stage.dry .sg-liquid,.stage.dry .sg-level{opacity:0;transition-duration:1.2s}
+.contact .secret{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);margin:0;width:min(17svh,150px);text-align:center;font:200 min(5.4svh,48px)/1 var(--display);text-transform:uppercase;color:var(--ink);pointer-events:none}
+.secret span{display:block;opacity:0;transform:translateY(8px);animation:up2 1s var(--ease) forwards;animation-delay:calc(.35s + var(--i)*.28s)}@keyframes up2{to{opacity:1;transform:none}}
+.pour{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--brass);stroke-width:1.5px;z-index:2}
 .contact h2 a{text-decoration:none}.contact h2 a:hover{color:var(--brass)}.contact p{margin-top:24px;max-width:46ch}
 .foot{display:flex;justify-content:space-between;gap:20px;margin-top:72px;padding-top:24px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
 @media(min-width:860px){.inv .wrap{grid-template-columns:7fr 4fr;gap:96px;align-items:end}.contact .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;column-gap:48px;padding-top:96px}.fig{order:2;margin:0;height:min(76svh,640px)}.foot{grid-column:1/-1;order:3}.contact h2{font-size:clamp(100px,13vw,176px)}}
 </style>
 <section class="inv" id="invitation"><div class="wrap"><h2>Commissions are accepted by invitation or careful selection</h2><div class="side"><div class="env" id="env" data-hairline role="img" aria-label="Line drawing of an envelope that opens"></div><form id="gate" autocomplete="off" novalidate><label for="code">Invitation code</label><input id="code" name="code" type="password"><button class="btn" type="submit">Enter</button><p id="reply" aria-live="polite"></p></form></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="fig"><div class="stage" id="stage" data-hairline role="img" aria-label="Outline of the Fragrart pump bottle; its spout follows the pointer"></div><svg class="plan" viewBox="0 0 400 320" aria-hidden="true"><g><path pathLength="1" style="--i:0" d="M200 4V316"/><path pathLength="1" style="--i:1" d="M118 17.4H282"/><path pathLength="1" style="--i:2" d="M134 36.0H266"/><path pathLength="1" style="--i:3" d="M134 51.9H266"/><path pathLength="1" style="--i:4" d="M134 65.3H266"/><path pathLength="1" style="--i:5" d="M118 93.8H282"/><path pathLength="1" style="--i:6" d="M134 169.2H266"/><path pathLength="1" style="--i:7" d="M134 268.6H266"/><path pathLength="1" style="--i:8" d="M118 303.7H282"/><path pathLength="1" style="--i:9" d="M150.5 80V314"/><path pathLength="1" style="--i:10" d="M249.5 80V314"/><path pathLength="1" style="--i:11" d="M179.3 34V96"/><path pathLength="1" style="--i:12" d="M220.7 34V96"/><path pathLength="1" style="--i:13" d="M150.5 169.2a49.5 49.5 0 1 0 99.0 0a49.5 49.5 0 1 0 -99.0 0M150.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M217.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/><path pathLength="1" style="--i:14" d="M122 17.4V303.7M119 20.4L125 14.4M119 96.8L125 90.8M119 306.7L125 300.7M150.5 311H249.5M147.5 314L153.5 308M246.5 314L252.5 308"/></g><path class="trace" pathLength="1" d="M200.00 303.68L197.40 303.66L193.65 303.64L189.38 303.60L185.14 303.54L181.55 303.47L178.60 303.39L175.89 303.27L173.43 303.15L171.22 303.02L169.25 302.86L167.59 302.70L166.22 302.51L165.07 302.33L164.04 302.10L163.10 301.83L162.26 301.55L161.56 301.22L160.97 300.85L160.39 300.44L159.82 299.99L159.21 299.48L158.63 298.90L158.06 298.29L157.48 297.63L156.95 296.91L156.42 296.14L155.90 295.32L155.41 294.45L154.94 293.55L154.49 292.61L154.08 291.65L153.67 290.64L153.30 289.60L152.97 288.55L152.65 287.49L152.36 286.42L152.09 285.33L151.85 284.23L151.62 283.10L151.42 281.95L151.23 280.78L151.07 279.59L150.92 278.36L150.80 277.11L150.70 275.80L150.62 274.32L150.57 272.66L150.53 271.02L150.51 269.61L150.49 268.62L150.49 181.50L150.51 180.23L150.51 178.42L150.53 176.33L150.55 174.20L150.59 172.28L150.64 170.55L150.70 168.87L150.74 167.23L150.82 165.63L150.90 164.07L151.00 162.56L151.11 161.10L151.23 159.67L151.37 158.27L151.52 156.90L151.68 155.55L151.85 154.19L152.03 152.88L152.24 151.61L152.44 150.34L152.67 149.11L152.89 147.90L153.16 146.71L153.40 145.54L153.67 144.39L153.94 143.25L154.20 142.14L154.49 141.03L154.80 139.93L155.11 138.86L155.45 137.79L155.80 136.75L156.17 135.72L156.56 134.72L156.95 133.74L157.34 132.79L157.73 131.87L158.14 130.97L158.57 130.09L159.00 129.22L159.47 128.36L159.94 127.54L160.44 126.72L160.95 125.90L161.46 125.12L161.97 124.35L162.51 123.61L163.04 122.87L163.57 122.13L164.12 121.43L164.68 120.76L165.25 120.08L165.83 119.43L166.40 118.79L167.00 118.16L167.59 117.52L168.18 116.90L168.80 116.31L169.43 115.69L170.07 115.08L170.75 114.44L171.46 113.81L172.20 113.17L172.90 112.56L173.56 112.00L174.15 111.51L174.68 111.06L175.22 110.63L175.71 110.20L176.22 109.75L176.73 109.28L177.25 108.79L177.76 108.29L178.23 107.80L178.68 107.29L179.09 106.78L179.50 106.29L179.87 105.75L180.20 105.22L180.53 104.62L180.81 103.99L181.10 103.29L181.34 102.60L181.57 101.86L181.75 101.14L181.92 100.42L182.02 99.68L182.12 98.93L182.21 98.19L182.27 97.45L182.31 96.65L182.35 95.79L182.35 94.97L182.37 94.25L182.37 93.76L180.53 93.56L179.09 92.53L179.30 90.48L179.71 67.93L180.53 66.29L183.60 65.47L187.09 65.27L188.72 59.73L189.75 58.30L190.37 56.04L191.59 56.04L191.59 51.94L194.26 51.94L194.26 35.95L189.75 35.95L189.75 29.80L189.96 29.80L184.22 29.33L179.50 28.57L177.76 27.75L177.76 25.70L177.82 25.31L177.92 24.78L178.06 24.27L178.19 23.86L178.35 23.45L178.68 23.04L179.21 22.58L179.93 22.09L180.94 21.60L182.25 21.11L183.83 20.60L185.65 20.06L187.74 19.49L190.08 18.91L192.41 18.42L194.73 18.05L197.07 17.77L199.38 17.56L201.68 17.42L203.96 17.36L206.15 17.36L208.30 17.44L210.37 17.60L212.30 17.81L213.90 18.07L215.33 18.38L217.01 18.73L219.19 19.14L221.59 19.61L223.99 20.06L226.26 20.47L228.50 20.88L230.75 21.29L233.11 21.72L235.47 22.13L237.51 22.52L239.16 22.85L240.51 23.16L241.62 23.45L242.41 23.73L242.97 24.04L243.46 24.37L243.93 24.78L244.34 25.21L244.69 25.70L244.96 26.29L245.16 26.91L245.31 27.34L245.31 29.59L243.66 30.82L242.03 31.38L238.34 30.72L234.44 28.98L233.21 28.47L223.99 28.98L217.01 29.45L210.66 29.80L210.25 29.80L210.25 35.95L205.74 35.95L205.74 51.94L208.41 51.94L208.41 56.04L209.63 56.04L210.25 58.30L211.28 59.73L212.91 65.27L216.40 65.47L219.47 66.29L220.29 67.93L220.70 90.48L220.91 92.53L219.47 93.56L217.63 93.76L217.63 94.25L217.65 94.97L217.65 95.79L217.69 96.65L217.73 97.45L217.79 98.19L217.88 98.93L217.98 99.68L218.08 100.42L218.25 101.14L218.43 101.86L218.66 102.60L218.90 103.29L219.19 103.99L219.47 104.62L219.80 105.22L220.13 105.75L220.50 106.29L220.91 106.78L221.32 107.29L221.77 107.80L222.24 108.29L222.75 108.79L223.27 109.28L223.78 109.75L224.29 110.20L224.78 110.63L225.32 111.06L225.85 111.51L226.44 112.00L227.10 112.56L227.80 113.17L228.54 113.81L229.25 114.44L229.93 115.08L230.57 115.69L231.20 116.31L231.82 116.90L232.41 117.52L233.00 118.16L233.60 118.79L234.17 119.43L234.75 120.08L235.32 120.76L235.88 121.43L236.43 122.13L236.96 122.87L237.49 123.61L238.03 124.35L238.54 125.12L239.05 125.90L239.56 126.72L240.06 127.54L240.53 128.36L241.00 129.22L241.43 130.09L241.86 130.97L242.27 131.87L242.66 132.79L243.05 133.74L243.44 134.72L243.83 135.72L244.20 136.75L244.55 137.79L244.89 138.86L245.20 139.93L245.51 141.03L245.80 142.14L246.06 143.25L246.33 144.39L246.60 145.54L246.84 146.71L247.11 147.90L247.33 149.11L247.56 150.34L247.76 151.61L247.97 152.88L248.15 154.19L248.32 155.55L248.48 156.90L248.63 158.27L248.77 159.67L248.89 161.10L249.00 162.56L249.10 164.07L249.18 165.63L249.26 167.23L249.30 168.87L249.36 170.55L249.41 172.28L249.45 174.20L249.47 176.33L249.49 178.42L249.49 180.23L249.51 181.50L249.51 268.62L249.49 269.61L249.47 271.02L249.43 272.66L249.38 274.32L249.30 275.80L249.20 277.11L249.08 278.36L248.93 279.59L248.77 280.78L248.58 281.95L248.38 283.10L248.15 284.23L247.91 285.33L247.64 286.42L247.35 287.49L247.03 288.55L246.70 289.60L246.33 290.64L245.92 291.65L245.51 292.61L245.06 293.55L244.59 294.45L244.10 295.32L243.58 296.14L243.05 296.91L242.52 297.63L241.94 298.29L241.37 298.90L240.79 299.48L240.18 299.99L239.61 300.44L239.03 300.85L238.44 301.22L237.74 301.55L236.90 301.83L235.96 302.10L234.93 302.33L233.78 302.51L232.41 302.70L230.75 302.86L228.78 303.02L226.57 303.15L224.11 303.27L221.40 303.39L218.45 303.47L214.86 303.54L210.62 303.60L206.35 303.64L202.60 303.66L200.00 303.68Z"/></svg></div>
-<div><h2><a href="mailto:welcome@fragrart.com">welcome@<br>fragrart.com</a></h2><p>To connect with Fragrart, request accreditation at the address above. Tell us who you are and the space you have in mind.</p></div>
-<div class="foot"><span>Fragrart, olfactory architecture, Italy</span><span>© 2026</span></div></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="fig"><div class="stage" id="stage" data-hairline role="img" aria-label="Outline of the Fragrart pump bottle; its spout follows the pointer"></div><p class="secret" id="secret" aria-live="polite"></p><svg class="plan" viewBox="0 0 400 320" aria-hidden="true"><g><path pathLength="1" style="--i:0" d="M200 4V316"/><path pathLength="1" style="--i:1" d="M118 17.4H282"/><path pathLength="1" style="--i:2" d="M134 36.0H266"/><path pathLength="1" style="--i:3" d="M134 51.9H266"/><path pathLength="1" style="--i:4" d="M134 65.3H266"/><path pathLength="1" style="--i:5" d="M118 93.8H282"/><path pathLength="1" style="--i:6" d="M134 169.2H266"/><path pathLength="1" style="--i:7" d="M134 268.6H266"/><path pathLength="1" style="--i:8" d="M118 303.7H282"/><path pathLength="1" style="--i:9" d="M150.5 80V314"/><path pathLength="1" style="--i:10" d="M249.5 80V314"/><path pathLength="1" style="--i:11" d="M179.3 34V96"/><path pathLength="1" style="--i:12" d="M220.7 34V96"/><path pathLength="1" style="--i:13" d="M150.5 169.2a49.5 49.5 0 1 0 99.0 0a49.5 49.5 0 1 0 -99.0 0M150.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M217.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/><path pathLength="1" style="--i:14" d="M122 17.4V303.7M119 20.4L125 14.4M119 96.8L125 90.8M119 306.7L125 300.7M150.5 311H249.5M147.5 314L153.5 308M246.5 314L252.5 308"/></g><path class="trace" pathLength="1" d="M200.00 303.68L197.40 303.66L193.65 303.64L189.38 303.60L185.14 303.54L181.55 303.47L178.60 303.39L175.89 303.27L173.43 303.15L171.22 303.02L169.25 302.86L167.59 302.70L166.22 302.51L165.07 302.33L164.04 302.10L163.10 301.83L162.26 301.55L161.56 301.22L160.97 300.85L160.39 300.44L159.82 299.99L159.21 299.48L158.63 298.90L158.06 298.29L157.48 297.63L156.95 296.91L156.42 296.14L155.90 295.32L155.41 294.45L154.94 293.55L154.49 292.61L154.08 291.65L153.67 290.64L153.30 289.60L152.97 288.55L152.65 287.49L152.36 286.42L152.09 285.33L151.85 284.23L151.62 283.10L151.42 281.95L151.23 280.78L151.07 279.59L150.92 278.36L150.80 277.11L150.70 275.80L150.62 274.32L150.57 272.66L150.53 271.02L150.51 269.61L150.49 268.62L150.49 181.50L150.51 180.23L150.51 178.42L150.53 176.33L150.55 174.20L150.59 172.28L150.64 170.55L150.70 168.87L150.74 167.23L150.82 165.63L150.90 164.07L151.00 162.56L151.11 161.10L151.23 159.67L151.37 158.27L151.52 156.90L151.68 155.55L151.85 154.19L152.03 152.88L152.24 151.61L152.44 150.34L152.67 149.11L152.89 147.90L153.16 146.71L153.40 145.54L153.67 144.39L153.94 143.25L154.20 142.14L154.49 141.03L154.80 139.93L155.11 138.86L155.45 137.79L155.80 136.75L156.17 135.72L156.56 134.72L156.95 133.74L157.34 132.79L157.73 131.87L158.14 130.97L158.57 130.09L159.00 129.22L159.47 128.36L159.94 127.54L160.44 126.72L160.95 125.90L161.46 125.12L161.97 124.35L162.51 123.61L163.04 122.87L163.57 122.13L164.12 121.43L164.68 120.76L165.25 120.08L165.83 119.43L166.40 118.79L167.00 118.16L167.59 117.52L168.18 116.90L168.80 116.31L169.43 115.69L170.07 115.08L170.75 114.44L171.46 113.81L172.20 113.17L172.90 112.56L173.56 112.00L174.15 111.51L174.68 111.06L175.22 110.63L175.71 110.20L176.22 109.75L176.73 109.28L177.25 108.79L177.76 108.29L178.23 107.80L178.68 107.29L179.09 106.78L179.50 106.29L179.87 105.75L180.20 105.22L180.53 104.62L180.81 103.99L181.10 103.29L181.34 102.60L181.57 101.86L181.75 101.14L181.92 100.42L182.02 99.68L182.12 98.93L182.21 98.19L182.27 97.45L182.31 96.65L182.35 95.79L182.35 94.97L182.37 94.25L182.37 93.76L180.53 93.56L179.09 92.53L179.30 90.48L179.71 67.93L180.53 66.29L183.60 65.47L187.09 65.27L188.72 59.73L189.75 58.30L190.37 56.04L191.59 56.04L191.59 51.94L194.26 51.94L194.26 35.95L189.75 35.95L189.75 29.80L189.96 29.80L184.22 29.33L179.50 28.57L177.76 27.75L177.76 25.70L177.82 25.31L177.92 24.78L178.06 24.27L178.19 23.86L178.35 23.45L178.68 23.04L179.21 22.58L179.93 22.09L180.94 21.60L182.25 21.11L183.83 20.60L185.65 20.06L187.74 19.49L190.08 18.91L192.41 18.42L194.73 18.05L197.07 17.77L199.38 17.56L201.68 17.42L203.96 17.36L206.15 17.36L208.30 17.44L210.37 17.60L212.30 17.81L213.90 18.07L215.33 18.38L217.01 18.73L219.19 19.14L221.59 19.61L223.99 20.06L226.26 20.47L228.50 20.88L230.75 21.29L233.11 21.72L235.47 22.13L237.51 22.52L239.16 22.85L240.51 23.16L241.62 23.45L242.41 23.73L242.97 24.04L243.46 24.37L243.93 24.78L244.34 25.21L244.69 25.70L244.96 26.29L245.16 26.91L245.31 27.34L245.31 29.59L243.66 30.82L242.03 31.38L238.34 30.72L234.44 28.98L233.21 28.47L223.99 28.98L217.01 29.45L210.66 29.80L210.25 29.80L210.25 35.95L205.74 35.95L205.74 51.94L208.41 51.94L208.41 56.04L209.63 56.04L210.25 58.30L211.28 59.73L212.91 65.27L216.40 65.47L219.47 66.29L220.29 67.93L220.70 90.48L220.91 92.53L219.47 93.56L217.63 93.76L217.63 94.25L217.65 94.97L217.65 95.79L217.69 96.65L217.73 97.45L217.79 98.19L217.88 98.93L217.98 99.68L218.08 100.42L218.25 101.14L218.43 101.86L218.66 102.60L218.90 103.29L219.19 103.99L219.47 104.62L219.80 105.22L220.13 105.75L220.50 106.29L220.91 106.78L221.32 107.29L221.77 107.80L222.24 108.29L222.75 108.79L223.27 109.28L223.78 109.75L224.29 110.20L224.78 110.63L225.32 111.06L225.85 111.51L226.44 112.00L227.10 112.56L227.80 113.17L228.54 113.81L229.25 114.44L229.93 115.08L230.57 115.69L231.20 116.31L231.82 116.90L232.41 117.52L233.00 118.16L233.60 118.79L234.17 119.43L234.75 120.08L235.32 120.76L235.88 121.43L236.43 122.13L236.96 122.87L237.49 123.61L238.03 124.35L238.54 125.12L239.05 125.90L239.56 126.72L240.06 127.54L240.53 128.36L241.00 129.22L241.43 130.09L241.86 130.97L242.27 131.87L242.66 132.79L243.05 133.74L243.44 134.72L243.83 135.72L244.20 136.75L244.55 137.79L244.89 138.86L245.20 139.93L245.51 141.03L245.80 142.14L246.06 143.25L246.33 144.39L246.60 145.54L246.84 146.71L247.11 147.90L247.33 149.11L247.56 150.34L247.76 151.61L247.97 152.88L248.15 154.19L248.32 155.55L248.48 156.90L248.63 158.27L248.77 159.67L248.89 161.10L249.00 162.56L249.10 164.07L249.18 165.63L249.26 167.23L249.30 168.87L249.36 170.55L249.41 172.28L249.45 174.20L249.47 176.33L249.49 178.42L249.49 180.23L249.51 181.50L249.51 268.62L249.49 269.61L249.47 271.02L249.43 272.66L249.38 274.32L249.30 275.80L249.20 277.11L249.08 278.36L248.93 279.59L248.77 280.78L248.58 281.95L248.38 283.10L248.15 284.23L247.91 285.33L247.64 286.42L247.35 287.49L247.03 288.55L246.70 289.60L246.33 290.64L245.92 291.65L245.51 292.61L245.06 293.55L244.59 294.45L244.10 295.32L243.58 296.14L243.05 296.91L242.52 297.63L241.94 298.29L241.37 298.90L240.79 299.48L240.18 299.99L239.61 300.44L239.03 300.85L238.44 301.22L237.74 301.55L236.90 301.83L235.96 302.10L234.93 302.33L233.78 302.51L232.41 302.70L230.75 302.86L228.78 303.02L226.57 303.15L224.11 303.27L221.40 303.39L218.45 303.47L214.86 303.54L210.62 303.60L206.35 303.64L202.60 303.66L200.00 303.68Z"/></svg></div>
+<div><h2><a href="mailto:welcome@fragrart.com"><span id="wel">welcome@</span><br>fragrart.com</a></h2><p>To connect with Fragrart, request accreditation at the address above. Tell us who you are and the space you have in mind.</p></div>
+<svg class="pour" id="pour" aria-hidden="true"></svg><div class="foot"><span>Fragrart, olfactory architecture, Italy</span><span>© 2026</span></div></div></section>
 </div></main>
 <script>
 /* Hairline kernel, MIT License, Copyright (c) 2026 Lucas Marques */
@@ -821,7 +827,7 @@ var HL = (() => {
  * (units are photo pixels, x from the bottle's axis, y down). Runs on the Hairline kernel.
  * The spout turns toward the pointer; a press pushes the pump down.
  */
-function sagoma(stage) {
+function sagoma(stage, onDrop = () => {}) {
   const { clamp, hull, poly, spring, stepS, mk, pointer, register, inject, tour, reducedMotion } = HL;
   inject(document);
   const S = 0.205, OX = 200, OY = 38, LIFT = 110, PRESS = 104; // the raised pump, measured on a photo: a thin rod, a skirt under the head
@@ -840,7 +846,19 @@ function sagoma(stage) {
   const RIB = US.map((u) => ({ u, t: at(TOP, u), b: at(BOT, u), w: wide(u) }));
 
   const svg = mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
-  const line = mk("path", { class: "sg-line" }, svg), fill = mk("path", { class: "sg-fill" }, svg);
+  const line = mk("path", { class: "sg-line" }, svg), fill = mk("path", { class: "sg-fill" }, svg), liquid = mk("path", { class: "sg-liquid" }, svg), skin = mk("path", { class: "sg-level" }, svg);
+  // what is left inside: five drops, from the shoulder down to the base
+  const DROPS = 5, FULL = 420, EMPTY = 1284, IN = 10;
+  const inner = (y) => { for (let i = 1; i < BODY.length; i++) if (BODY[i][1] >= y) { const a = BODY[i - 1], b = BODY[i], k = (y - a[1]) / (b[1] - a[1] || 1); return Math.max(0, a[0] + (b[0] - a[0]) * k - IN); } return 0; };
+  const level = spring(FULL, { k: 26, c: 9 }), sway = spring(0, { k: 60, c: 3.6 });
+  let used = 0;
+  function drawLiquid() {
+    const y = Math.min(level.x, EMPTY), w = inner(y), a = sway.x, q = (p) => T(p).map((n) => n.toFixed(2)).join(" ");
+    const top = `M${q([-w, y])}Q${q([-w / 2, y + a])} ${q([0, y])}T${q([w, y])}`;
+    const side = BODY.filter((b) => b[1] > y && b[1] < 1286);
+    skin.setAttribute("d", top);
+    liquid.setAttribute("d", top + side.map((b) => "L" + q([Math.max(0, b[0] - IN), b[1]])).join("") + side.slice().reverse().map((b) => "L" + q([-Math.max(0, b[0] - IN), b[1]])).join("") + "Z");
+  }
 
   /** Yaw 0 points right as in the photo, 90 at the viewer, 180 left; p is how far the pump is down. */
   function draw(yaw, down) {
@@ -858,26 +876,37 @@ function sagoma(stage) {
   }
 
   const yaw = spring(0, { k: 70, c: 15.5 }), push = spring(0);
-  let finger = false, held = 0, down = false, last = "";
+  let finger = false, held = 0, down = false, fed = true, nudge = 0, last = "";
   // down quickly but softly, back up slower, like the spring inside the real pump
   const press = (on) => { down = on; push.k = on ? 95 : 42; push.c = on ? 19 : 11.6; push.t = on ? PRESS : 0; B.wake(); };
   const B = register(stage, (dt) => {
-    if (held > 0) held -= dt;
-    if (down && !finger && held <= 0) press(false);
+    if (down) held -= dt;
+    if (nudge > 0 && (nudge -= dt) <= 0 && !down) press(false);
+    // the drop leaves when the pump is down and the spout is out to the right, clear of the glass
+    if (down && !fed && push.x > PRESS * 0.82 && Math.abs(yaw.x) < 7) {
+      fed = true;
+      if (used < DROPS) { used++; level.t = FULL + ((EMPTY - FULL) * used) / DROPS; sway.v += 260; stage.classList.add("poured"); onDrop([OX + 215 * S, OY + (78 + push.x - LIFT) * S], used, DROPS); }
+    }
+    if (down && !finger && held <= 0 && (fed || held < -0.7)) press(false);
+    const l = stepS(level, dt), o = stepS(sway, dt);
+    if (l || o) drawLiquid();
     const m = stepS(yaw, dt), n = stepS(push, dt), key = yaw.x.toFixed(1) + "/" + push.x.toFixed(1);
     if (key !== last) { draw(yaw.x, push.x); last = key; }
-    return m || n || down;
+    return m || n || l || o || down || nudge > 0;
   });
   const aim = ([x]) => { yaw.t = (Math.acos(clamp((x - OX) / 58, -1, 1)) * 180) / Math.PI; B.wake(); };
   pointer(stage, {
-    move: aim,
-    down: (p) => { aim(p); finger = true; held = 0.42; press(true); },
+    move: (p) => { if (!down) aim(p); },
+    down: () => { finger = true; if (down) return; if (push.x < 45) fed = false; yaw.t = 0; held = 0.42; press(true); },
     leave: () => { yaw.t = 0; B.wake(); },
   });
 for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => { finger = false; B.wake(); });
   let walk = null;
+  drawLiquid();
   return {
     draw,
+    hint() { if (reducedMotion() || down) return; press(false); push.t = 36; nudge = 0.3; B.wake(); },
+    refill() { used = 0; level.x = level.t = FULL; level.v = 0; stage.classList.remove("poured"); drawLiquid(); },
     play() { if (!walk && !reducedMotion()) walk = tour(stage, [[265, 60], [185, 60], [130, 60], [235, 60], null]); },
     rest() { if (walk) walk.stop(); walk = null; yaw.t = 0; press(false); },
   };
@@ -885,12 +914,52 @@ for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => { fing
 
 /* The bottle is set out like a drawing (axis, heights, radii), then traced; every time it comes back into view */
 {
-  const stage = document.getElementById('stage'), fig = stage.parentNode, bottle = sagoma(stage);
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('pour'), secret = document.getElementById('secret'), wel = document.getElementById('wel');
+  const add = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+  const run = (ms, step, end) => { const t0 = performance.now(), f = (t) => { const k = Math.min(1, (t - t0) / ms); step(Math.max(0, k)); k < 1 ? requestAnimationFrame(f) : end && end(); }; requestAnimationFrame(f); };
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  let line = null, round = 0;
+  /* where things are, in the pixels of the section */
+  function place([ux, uy]) {
+    const o = svg.getBoundingClientRect(), g = stage.getBoundingClientRect(), w = wel.getBoundingClientRect(), u = g.width / 400;
+    const cx = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(wel); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = cx.measureText('@'), base = w.top + (w.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+    const x0 = w.left - o.left + 2, x1 = w.right - o.left - 2, y = base - o.top + m.actualBoundingBoxDescent + 6;
+    const beside = w.right < g.left + g.width * 0.36 && g.top < w.bottom && w.left < g.left + g.width * 0.3 && innerWidth >= 860;
+    const tx = g.left - o.left + ux * u, ty = g.top - o.top + uy * u, lx = tx + 13 * u, ly = beside ? g.top - o.top + 306 * u : y;
+    return { u, tx, ty, lx, ly, x0, x1, d: beside ? `M${lx} ${ly}C${lx - (lx - x1) * 0.55} ${ly} ${x1 + (lx - x1) * 0.42} ${y} ${x1} ${y}H${x0}` : `M${lx} ${y}H${x0}` };
+  }
+  function pour(tip, n, of) {
+    const p = place(tip), id = round, still = HL.reducedMotion();
+    const underline = (animate) => {
+      const e = add('path', { d: p.d }), L = e.getTotalLength(), keep = p.x1 - p.x0, set = (a, b) => e.setAttribute('stroke-dasharray', `0 ${a} ${Math.max(0, b - a)} ${L}`);
+      const settle = () => { set(L - keep, L); if (line) line.remove(); line = e; };
+      if (!animate) return settle();
+      run(700 + L * 0.9, (k) => { const h = ease(k) * L; set(Math.min(L - keep, Math.max(0, h - Math.max(keep, 160) * (0.4 + 0.6 * k))), h); }, () => (id === round ? settle() : e.remove()));
+    };
+    const last = () => { if (n < of || id !== round) return; stage.classList.add('dry'); secret.innerHTML = ['You may', 'write', 'to us'].map((t, i) => `<span style="--i:${i}">${t} </span>`).join(''); };
+    if (still) { underline(false); last(); return; }
+    // the drop swells at the spout, lets go, and falls
+    const r = 3.1 * p.u, drop = add('path', { d: `M0 ${-2.1 * r}C${0.35 * r} ${-1.1 * r} ${r} ${-0.55 * r} ${r} ${0.15 * r}A${r} ${r} 0 1 1 ${-r} ${0.15 * r}C${-r} ${-0.55 * r} ${-0.35 * r} ${-1.1 * r} 0 ${-2.1 * r}Z` });
+    const at = (x, y, sx, sy) => drop.setAttribute('transform', `translate(${x} ${y}) scale(${sx} ${sy})`), y0 = p.ty + 2.1 * r, y1 = p.ly - r;
+    at(p.tx, p.ty, 0, 0);
+    run(380, (k) => at(p.tx, p.ty + 2.1 * r * k, k, k), () => run(Math.sqrt((2 * (y1 - y0)) / 1500) * 1000, (k) => at(p.tx + (p.lx - p.tx) * k, y0 + (y1 - y0) * k * k, 1 - 0.12 * k, 1 + 0.2 * k), () => {
+      drop.remove();
+      if (id !== round) return;
+      for (const [i, w] of [[0, 26], [1, 15]]) { const e = add('ellipse', { cx: p.lx, cy: p.ly }); run(900 + i * 250, (k) => { const q = 1 - Math.pow(1 - k, 3); e.setAttribute('rx', w * p.u * q); e.setAttribute('ry', w * p.u * q * 0.16); e.style.opacity = 1 - k; }, () => e.remove()); }
+      underline(true);
+      last();
+    }));
+  }
+  const clear = () => { round++; line = null; svg.replaceChildren(); secret.textContent = ''; stage.classList.remove('dry'); bottle.refill(); };
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; if (line) { line.remove(); line = null; } } });
+  const stage = document.getElementById('stage'), fig = stage.parentNode, bottle = sagoma(stage, pour);
   if (!HL.reducedMotion()) {
     // idle, building, live. Once started the drawing always runs to its end: scrolling away or tapping does not touch it
     let state = 'idle', visible = false;
-    const reset = () => { state = 'idle'; fig.classList.add('wait'); bottle.rest(); };
-    const finish = () => { state = 'live'; fig.classList.remove('build', 'wait'); if (visible) bottle.play(); };
+    const reset = () => { state = 'idle'; fig.classList.add('wait'); bottle.rest(); clear(); };
+    const finish = () => { state = 'live'; fig.classList.remove('build', 'wait'); if (visible) { bottle.play(); bottle.hint(); } };
     const start = () => { state = 'building'; fig.classList.add('build'); setTimeout(finish, 4350); };
     fig.classList.add('wait');
     new IntersectionObserver((es) => {
