@@ -73,12 +73,10 @@ addEventListener('load',()=>{if(!location.hash)scrollTo({top:0,behavior:'instant
 <style>
 .after{position:relative;z-index:2;background:var(--paper)}
 .craft{display:grid;gap:56px;padding-block:128px}.craft h2{font-size:clamp(56px,7vw,104px)}.craft .t p{margin-top:24px;max-width:44ch}
-.craft img{aspect-ratio:4/5;object-position:50% 58%}
-@media(min-width:860px){.craft{grid-template-columns:5fr 6fr;gap:64px;align-items:center}}
+@media(min-width:860px){.craft .t{display:grid;grid-template-columns:7fr 4fr;gap:72px;align-items:end}.craft .t p{margin:0 0 10px}}
 </style>
 <div class="after">
-<section class="wrap craft"><figure><img loading="lazy" src="leather.jpg" width="732" height="984" alt="Hands wrapping leather around a smoked glass bottle"><figcaption>Leather and glass, finished by hand in Italy</figcaption></figure>
-<div class="t"><h2>Composed in Italy, for the few rooms that deserve it</h2><p>Beyond spaces, we develop luxury cosmetic lines that carry the same signature from the room to the skin.</p></div></section>
+<section class="wrap craft"><div class="t"><h2>Composed in Italy, for the few rooms that deserve it</h2><p>Beyond spaces, we develop luxury cosmetic lines that carry the same signature from the room to the skin.</p></div></section>
 <style>
 .inv .wrap{display:grid;gap:48px;padding-block:112px}.inv h2{font-size:clamp(56px,7.4vw,112px)}
 .inv{position:relative;z-index:2;background:radial-gradient(90% 420px at 30% 46%,#2a180c,transparent),var(--paper2)}.inv h2{transition:opacity .6s}.inv.opening h2{opacity:.14}
@@ -151,7 +149,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 60px 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.secret span{transform:none;animation-name:glow}}
 /* phone on its side */
 @media(orientation:landscape) and (max-height:520px){
-.craft,.inv .wrap{padding-block:64px}.craft{grid-template-columns:4fr 6fr;gap:40px;align-items:center}
+.craft,.inv .wrap{padding-block:64px}
 .contact .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;column-gap:32px;padding-top:24px}.fig{order:2;margin:0;height:84svh}.foot{grid-column:1/-1;order:3;margin-top:32px}.contact h2{font-size:21svh}.contact p{margin-top:12px;font-size:15px}.contact .secret{font-size:7.4svh;width:26svh}}
 </style>
 <script>
