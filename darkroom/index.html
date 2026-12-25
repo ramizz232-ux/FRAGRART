@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fragrart</title>
 <meta name="description" content="Fragrart composes fragrance for private villas, superyachts, chalets and hotels.">
+<link rel="preload" as="image" href="candle.jpg" fetchpriority="high">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:title" content="Fragrart"><meta property="og:description" content="Olfactory projects shaped by Italian craftsmanship."><meta property="og:url" content="https://ramizz232-ux.github.io/FRAGRART/darkroom/">
 <meta property="og:image" content="https://ramizz232-ux.github.io/FRAGRART/darkroom/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -28,65 +29,90 @@ p{margin:0;text-wrap:pretty}a{color:inherit}img{display:block;width:100%;height:
 header{position:absolute;inset:0 0 auto;z-index:3}header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
 .logo{display:flex;align-items:center;min-height:44px;color:#fff}.logo svg{display:block;overflow:visible;height:25px;width:auto;fill:currentColor}
 .link{color:var(--ink);text-decoration-color:var(--muted);text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
-.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden}
-.pic{position:absolute;left:50%;top:calc(34% - 8px);width:100%;width:min(100%,58svh);min-width:min(100%,430px);aspect-ratio:1438/2576;transform:translate(-50%,-50%)}
-.pic img,.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.pic img{animation:develop 2.4s 2s cubic-bezier(.4,0,.3,1) both;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
-@keyframes develop{from{opacity:0}}
-.pic path{fill:none;stroke:var(--brass);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;animation:trace 2.6s .2s cubic-bezier(.6,0,.2,1) both,settle 2s 3.6s both}
-@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes settle{to{opacity:.0}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--paper) 26%,var(--scrim) 38%,var(--clear) 52%)}
-.hero .wrap{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:32px}
-.hero .wrap>*{animation:up 1s 1.4s var(--ease) both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
-h1{font-size:15vw;font-size:clamp(52px,min(17vw,9.4svh),84px);line-height:.96}.hero p{margin:12px 0 20px;font-size:18px;color:var(--ink)}
-@media(min-width:860px){.pic{left:auto;right:0;top:50%;transform:translateY(-50%);width:min(50vw,78svh)}.hero::after{background:linear-gradient(to top,var(--paper),var(--clear) 22%)}.hero .wrap{padding-bottom:64px;left:0;right:0}h1{font-size:clamp(100px,min(12vw,23svh),208px);max-width:5em;line-height:.94}}
-.say{height:200vh;height:200lvh}.say .hold{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
-.say p{font:200 11vw/1 var(--display);font:200 clamp(46px,min(8.2vw,15svh),124px)/1 var(--display);text-transform:uppercase;color:var(--ink);text-wrap:balance}
-.say .wrap{position:relative}.vap{position:absolute;right:-6%;top:0;height:100%;fill:none;stroke:var(--brass);stroke-width:1.2px;opacity:.55}.vap path{vector-effect:none;stroke-width:1.4}.vap path+path{opacity:.45}.js .vap path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--v,0))}@media(min-width:860px){.vap{right:8%}}
-.say span{transition:color .12s linear}.js .say span:not(.on){color:var(--dim)}
 </style>
 <script>document.documentElement.classList.add('js');
 // always open from the first screen, whatever the link ends with
 history.scrollRestoration='manual';if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 addEventListener('load',()=>{if(!location.hash)scrollTo({top:0,behavior:'instant'})},{once:true})</script>
-<header><div class="wrap"><a class="logo" href="#top" aria-label="Fragrart, back to top"><svg viewBox="0 0 4007 945" aria-hidden="true"><path d="M74 705V0H542V112H215V297H521V408H215V705ZM644 705V215H778V334H768Q781 274 822 242Q863 210 931 205L971 202L980 319L902 326Q843 332 813 362Q784 392 784 446V705ZM1225 715Q1171 715 1129 695Q1087 674 1063 639Q1040 603 1040 559Q1040 505 1068 473Q1096 442 1159 428Q1221 414 1327 414H1378V489H1327Q1285 489 1255 492Q1226 496 1208 503Q1190 510 1181 522Q1173 535 1173 552Q1173 583 1195 602Q1216 622 1255 622Q1286 622 1310 608Q1334 593 1348 568Q1362 543 1362 510V395Q1362 348 1341 328Q1320 308 1270 308Q1229 308 1186 320Q1142 332 1098 358L1060 265Q1086 247 1122 234Q1158 220 1199 212Q1239 205 1275 205Q1349 205 1397 227Q1446 250 1469 295Q1493 341 1493 412V705H1364V604H1372Q1365 638 1345 663Q1325 688 1295 702Q1265 715 1225 715ZM1862 895Q1792 895 1732 880Q1671 865 1626 833L1664 738Q1691 755 1723 767Q1754 780 1787 785Q1819 791 1850 791Q1916 791 1948 761Q1981 730 1981 668V585H1990Q1975 634 1928 663Q1881 693 1822 693Q1756 693 1707 662Q1658 632 1631 577Q1604 522 1604 449Q1604 375 1631 321Q1658 266 1707 235Q1756 205 1822 205Q1883 205 1929 234Q1975 264 1989 312H1981V215H2116V652Q2116 732 2087 787Q2058 841 2001 868Q1944 895 1862 895ZM1861 589Q1916 589 1948 551Q1980 514 1980 449Q1980 383 1948 346Q1916 309 1861 309Q1807 309 1775 346Q1743 383 1743 449Q1743 514 1775 551Q1807 589 1861 589ZM2255 705V215H2389V334H2379Q2392 274 2433 242Q2474 210 2542 205L2582 202L2591 319L2513 326Q2454 332 2424 362Q2395 392 2395 446V705ZM2836 715Q2782 715 2740 695Q2698 674 2674 639Q2651 603 2651 559Q2651 505 2679 473Q2707 442 2770 428Q2832 414 2938 414H2989V489H2938Q2896 489 2866 492Q2837 496 2819 503Q2801 510 2792 522Q2784 535 2784 552Q2784 583 2806 602Q2827 622 2866 622Q2897 622 2921 608Q2945 593 2959 568Q2973 543 2973 510V395Q2973 348 2952 328Q2931 308 2881 308Q2840 308 2797 320Q2753 332 2709 358L2671 265Q2697 247 2733 234Q2769 220 2810 212Q2850 205 2886 205Q2960 205 3008 227Q3057 250 3080 295Q3104 341 3104 412V705H2975V604H2983Q2976 638 2956 663Q2936 688 2906 702Q2876 715 2836 715ZM3241 705V215H3375V334H3365Q3378 274 3419 242Q3460 210 3528 205L3568 202L3577 319L3499 326Q3440 332 3410 362Q3381 392 3381 446V705ZM3891 715Q3790 715 3740 666Q3691 616 3691 519V318H3597V215H3691V70H3829V215H3975V318H3829V512Q3829 558 3849 580Q3869 602 3914 602Q3927 602 3942 599Q3957 596 3974 592L3994 693Q3975 703 3946 709Q3918 715 3891 715Z"/></svg></a><a class="link" href="mailto:welcome@fragrart.com">Contact</a></div></header>
+
 <main id="top">
-<section class="hero"><div class="pic"><img fetchpriority="high" src="candle.jpg" width="1438" height="2576" alt="Amber Fragrart bottle beaded with water, candlelight and steam behind it"><svg viewBox="0 0 1438 2576" aria-hidden="true"><path pathLength="1" d="M718.0 1960.1L704.9 1960.0L686.0 1959.9L664.6 1959.7L643.3 1959.4L625.2 1959.1L610.4 1958.7L596.8 1958.0L584.4 1957.4L573.2 1956.8L563.4 1955.9L555.0 1955.1L548.1 1954.2L542.3 1953.2L537.2 1952.1L532.4 1950.7L528.2 1949.2L524.7 1947.6L521.7 1945.7L518.8 1943.6L515.9 1941.3L512.8 1938.7L509.9 1935.7L507.1 1932.6L504.2 1929.3L501.5 1925.6L498.8 1921.6L496.2 1917.4L493.8 1913.0L491.4 1908.4L489.1 1903.6L487.1 1898.7L485.0 1893.6L483.1 1888.3L481.5 1882.9L479.8 1877.5L478.4 1872.0L477.1 1866.5L475.8 1860.9L474.7 1855.1L473.7 1849.2L472.7 1843.3L471.9 1837.2L471.2 1830.9L470.6 1824.6L470.0 1817.9L469.6 1810.3L469.4 1801.9L469.2 1793.5L469.1 1786.3L469.0 1781.2L469.0 1336.7L469.1 1330.2L469.1 1321.0L469.2 1310.3L469.3 1299.5L469.5 1289.6L469.7 1280.8L470.0 1272.3L470.3 1263.9L470.7 1255.7L471.1 1247.8L471.6 1240.0L472.1 1232.6L472.7 1225.3L473.4 1218.2L474.2 1211.2L475.0 1204.3L475.8 1197.4L476.7 1190.7L477.8 1184.2L478.8 1177.7L479.9 1171.4L481.1 1165.3L482.4 1159.2L483.7 1153.2L485.0 1147.4L486.3 1141.5L487.7 1135.9L489.1 1130.2L490.7 1124.6L492.2 1119.1L494.0 1113.7L495.7 1108.4L497.6 1103.1L499.5 1098.0L501.5 1093.0L503.4 1088.2L505.4 1083.5L507.5 1078.9L509.6 1074.4L511.8 1070.0L514.2 1065.6L516.5 1061.4L519.0 1057.2L521.6 1053.0L524.2 1049.0L526.7 1045.1L529.4 1041.3L532.1 1037.5L534.8 1033.8L537.6 1030.2L540.4 1026.8L543.2 1023.3L546.1 1020.0L549.0 1016.7L552.0 1013.5L555.0 1010.2L558.0 1007.1L561.1 1004.1L564.3 1000.9L567.5 997.8L570.9 994.6L574.5 991.3L578.2 988.1L581.7 984.9L585.0 982.1L588.0 979.6L590.7 977.3L593.4 975.1L595.8 972.9L598.4 970.6L601.0 968.2L603.6 965.7L606.1 963.2L608.5 960.7L610.8 958.0L612.8 955.4L614.9 952.9L616.8 950.2L618.4 947.5L620.1 944.5L621.5 941.2L622.9 937.7L624.2 934.1L625.3 930.3L626.2 926.7L627.1 923.0L627.6 919.2L628.1 915.4L628.5 911.6L628.8 907.8L629.0 903.8L629.2 899.4L629.2 895.2L629.3 891.5L629.3 889.0L620.1 888.0L612.8 882.7L613.9 872.3L615.9 757.2L620.1 748.8L635.5 744.7L653.0 743.6L661.3 715.4L666.5 708.1L666.5 709.1L666.5 677.7L667.5 677.7L638.6 675.3L614.9 671.4L606.1 667.3L606.1 656.8L606.4 654.8L607.0 652.1L607.7 649.5L608.3 647.4L609.1 645.3L610.8 643.2L613.5 640.9L617.1 638.4L622.1 635.9L628.7 633.4L636.7 630.8L645.8 628.0L656.3 625.1L668.1 622.2L679.9 619.7L691.5 617.8L703.3 616.3L714.9 615.3L726.5 614.5L737.9 614.2L748.9 614.2L759.8 614.6L770.2 615.5L779.9 616.5L787.9 617.9L795.1 619.5L803.6 621.2L814.5 623.3L826.6 625.7L838.6 628.0L850.1 630.1L861.3 632.2L872.6 634.3L884.5 636.5L896.4 638.6L906.7 640.6L914.9 642.3L921.7 643.8L927.3 645.3L931.3 646.8L934.1 648.3L936.6 650.0L938.9 652.1L941.0 654.3L942.8 656.8L944.1 659.8L945.1 663.0L945.9 665.2L945.9 676.7L937.6 683.0L929.4 685.8L910.8 682.4L891.2 673.5L885.0 670.9L838.6 673.5L803.6 675.9L771.6 677.7L769.5 677.7L769.5 709.1L769.5 708.1L774.7 715.4L783.0 743.6L800.5 744.7L815.9 748.8L820.1 757.2L822.1 872.3L823.2 882.7L815.9 888.0L806.7 889.0L806.7 891.5L806.8 895.2L806.8 899.4L807.0 903.8L807.2 907.8L807.5 911.6L807.9 915.4L808.4 919.2L808.9 923.0L809.8 926.7L810.7 930.3L811.8 934.1L813.1 937.7L814.5 941.2L815.9 944.5L817.6 947.5L819.2 950.2L821.1 952.9L823.2 955.4L825.2 958.0L827.5 960.7L829.9 963.2L832.4 965.7L835.0 968.2L837.6 970.6L840.2 972.9L842.6 975.1L845.3 977.3L848.0 979.6L851.0 982.1L854.3 984.9L857.8 988.1L861.5 991.3L865.1 994.6L868.5 997.8L871.7 1000.9L874.9 1004.1L878.0 1007.1L881.0 1010.2L884.0 1013.5L887.0 1016.7L889.9 1020.0L892.8 1023.3L895.6 1026.8L898.4 1030.2L901.2 1033.8L903.9 1037.5L906.6 1041.3L909.3 1045.1L911.8 1049.0L914.4 1053.0L917.0 1057.2L919.5 1061.4L921.8 1065.6L924.2 1070.0L926.4 1074.4L928.5 1078.9L930.6 1083.5L932.6 1088.2L934.5 1093.0L936.5 1098.0L938.4 1103.1L940.3 1108.4L942.0 1113.7L943.8 1119.1L945.3 1124.6L946.9 1130.2L948.3 1135.9L949.7 1141.5L951.0 1147.4L952.3 1153.2L953.6 1159.2L954.9 1165.3L956.1 1171.4L957.2 1177.7L958.2 1184.2L959.3 1190.7L960.2 1197.4L961.0 1204.3L961.8 1211.2L962.6 1218.2L963.3 1225.3L963.9 1232.6L964.4 1240.0L964.9 1247.8L965.3 1255.7L965.7 1263.9L966.0 1272.3L966.3 1280.8L966.5 1289.6L966.7 1299.5L966.8 1310.3L966.9 1321.0L966.9 1330.2L967.0 1336.7L967.0 1781.2L966.9 1786.3L966.8 1793.5L966.6 1801.9L966.4 1810.3L966.0 1817.9L965.4 1824.6L964.8 1830.9L964.1 1837.2L963.3 1843.3L962.3 1849.2L961.3 1855.1L960.2 1860.9L958.9 1866.5L957.6 1872.0L956.2 1877.5L954.5 1882.9L952.9 1888.3L951.0 1893.6L948.9 1898.7L946.9 1903.6L944.6 1908.4L942.2 1913.0L939.8 1917.4L937.2 1921.6L934.5 1925.6L931.8 1929.3L928.9 1932.6L926.1 1935.7L923.2 1938.7L920.1 1941.3L917.2 1943.6L914.3 1945.7L911.3 1947.6L907.8 1949.2L903.6 1950.7L898.8 1952.1L893.7 1953.2L887.9 1954.2L881.0 1955.1L872.6 1955.9L862.8 1956.8L851.6 1957.4L839.2 1958.0L825.6 1958.7L810.8 1959.1L792.7 1959.4L771.4 1959.7L750.0 1959.9L731.1 1960.0L718.0 1960.1Z"/></svg></div>
-<div class="wrap"><h1>Scent is an architectural layer</h1><p>Olfactory projects shaped by Italian craftsmanship.</p><a class="btn" href="#invitation">Request an invitation</a></div></section>
-<section class="say"><div class="hold"><svg class="vap" viewBox="0 0 200 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M118 800C120 690 58 640 68 550C80 450 172 430 158 330C146 250 58 250 62 168C65 108 132 100 124 42C120 18 108 6 96 0"/><path pathLength="1" d="M128 800C134 700 84 640 92 556C102 462 188 420 172 322C160 246 82 244 84 176C86 122 146 104 138 50C134 26 124 12 112 4"/></svg><div class="wrap"><p id="say">We compose fragrance as the defining element of a space. It is the first thing a guest meets and the last thing they forget.</p></div></div></section>
 <style>
-.plate{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--paper);contain:paint;transform:translateZ(0)}
-.plate img{height:100%;object-position:var(--f)}
-.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--paper),var(--scrim) 22%,var(--clear) 52%)}
-.plate .wrap{position:absolute;inset:auto 0 96px;inset:auto 0 calc(28px + 100lvh - 100svh);z-index:2}
-.plate svg{display:block;width:100%;max-width:560px;margin-top:20px;overflow:visible;fill:none;stroke:var(--brass);stroke-width:1.4px}
-.plate svg *{vector-effect:non-scaling-stroke}.plate svg .d{vector-effect:none;stroke-width:2.45px}.plate svg .in{opacity:.55;stroke-width:1.7px}@media(min-width:620px){.plate svg .d{stroke-width:1.5px}.plate svg .in{stroke-width:1.1px}}.js .plate .d{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t,0))}.js .plate .far{opacity:0;transition:opacity .3s}.js .plate.full .far{opacity:1}.js .pause{height:95vh;height:95lvh}
-.plate h2{font-size:clamp(92px,27vw,320px);line-height:.88}.plate p{margin-top:12px;color:var(--ink);font-size:18px}
+.film{position:relative;height:1085vh;height:1085lvh}
+.stick{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--paper);touch-action:pan-y}
+#lens{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.trace{position:absolute;overflow:visible;fill:none;pointer-events:none}.trace path{stroke:var(--brass);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;animation:trace 2.4s .2s cubic-bezier(.6,0,.2,1) both,settle 1.8s 2.7s both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes settle{to{opacity:0}}
+.cap{position:absolute;inset:auto 0 32px;inset:auto 0 calc(28px + 100lvh - 100svh);z-index:2;opacity:0;visibility:hidden}
+.cap h1{font-size:15vw;font-size:clamp(52px,min(17vw,9.4svh),84px);line-height:.96}.cap p{margin:12px 0 20px;font-size:18px;color:var(--ink)}
+.room h2{font-size:clamp(92px,27vw,320px);font-size:clamp(88px,min(27vw,22svh),300px);line-height:.88}.room p{margin-bottom:0}
+.room svg{display:block;width:100%;max-width:560px;margin-top:20px;overflow:visible;fill:none;stroke-width:2.45px}.room .in{stroke-width:1.7px;opacity:.7}.room .d{stroke-dasharray:1;stroke-dashoffset:1}.room .far{opacity:0;transition:opacity .4s}.room.full .far{opacity:1}
+.says{top:0;bottom:0;height:100vh;height:100svh;display:flex;align-items:center;inset:0 0 auto}
+.says p{margin:0;font:200 11vw/1 var(--display);font:200 clamp(46px,min(8.2vw,13.5svh),124px)/1 var(--display);text-transform:uppercase;color:var(--ink);text-wrap:balance}.says .wrap{position:relative}
+.says span{color:#5d4f43;transition:color .5s}.says span.on{color:#fff6ea;transition-duration:.12s}.says span.was{color:var(--ink)}
+.vap{position:absolute;right:-6%;top:0;height:100%;fill:none;stroke:var(--brass);stroke-width:1.4;opacity:.45}.vap path{stroke-dasharray:1;stroke-dashoffset:1}.vap path+path{opacity:.45}
+#veil{position:fixed;inset:0;z-index:20;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .38s}#veil.on{opacity:1}
+@media(min-width:620px){.room svg{stroke-width:1.5px}.room .in{stroke-width:1.1px}}
+@media(min-width:860px){.cap{bottom:calc(56px + 100lvh - 100svh)}.cap h1{font-size:clamp(100px,min(12vw,23svh),208px);max-width:5em;line-height:.94}.room p{font-size:22px}.says{bottom:auto}.vap{right:8%}}
+@media(orientation:landscape) and (max-height:520px){.cap{bottom:calc(16px + 100lvh - 100svh)}.says{bottom:auto}.cap h1{font-size:15.5svh;max-width:5em}.cap p{margin:8px 0 12px;font-size:16px}.cap .btn{min-height:44px}.says p{font-size:13.5svh;margin:0}.room h2{font-size:27svh}.room p{margin:4px 0 0}.room svg{max-width:300px;margin-top:8px}}
+.nogl .cap{text-shadow:0 0 24px #0a0603}
+</style>
+<section class="film" id="film"><div class="stick" id="stick">
+<canvas id="lens" role="img" aria-label="One warm light crosses the Fragrart bottle, beaded with running water, then a villa, a yacht, a chalet and a hotel at night"></canvas>
+<header><div class="wrap"><a class="logo" href="#top" aria-label="Fragrart, back to top"><svg viewBox="0 0 4007 945" aria-hidden="true"><defs><radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="0" cy="350" r="2600"><stop offset="0" stop-color="#fff6ea"/><stop offset=".5" stop-color="#cfa67c"/><stop offset="1" stop-color="#6d5744"/></radialGradient></defs><path fill="url(#lamp)" d="M74 705V0H542V112H215V297H521V408H215V705ZM644 705V215H778V334H768Q781 274 822 242Q863 210 931 205L971 202L980 319L902 326Q843 332 813 362Q784 392 784 446V705ZM1225 715Q1171 715 1129 695Q1087 674 1063 639Q1040 603 1040 559Q1040 505 1068 473Q1096 442 1159 428Q1221 414 1327 414H1378V489H1327Q1285 489 1255 492Q1226 496 1208 503Q1190 510 1181 522Q1173 535 1173 552Q1173 583 1195 602Q1216 622 1255 622Q1286 622 1310 608Q1334 593 1348 568Q1362 543 1362 510V395Q1362 348 1341 328Q1320 308 1270 308Q1229 308 1186 320Q1142 332 1098 358L1060 265Q1086 247 1122 234Q1158 220 1199 212Q1239 205 1275 205Q1349 205 1397 227Q1446 250 1469 295Q1493 341 1493 412V705H1364V604H1372Q1365 638 1345 663Q1325 688 1295 702Q1265 715 1225 715ZM1862 895Q1792 895 1732 880Q1671 865 1626 833L1664 738Q1691 755 1723 767Q1754 780 1787 785Q1819 791 1850 791Q1916 791 1948 761Q1981 730 1981 668V585H1990Q1975 634 1928 663Q1881 693 1822 693Q1756 693 1707 662Q1658 632 1631 577Q1604 522 1604 449Q1604 375 1631 321Q1658 266 1707 235Q1756 205 1822 205Q1883 205 1929 234Q1975 264 1989 312H1981V215H2116V652Q2116 732 2087 787Q2058 841 2001 868Q1944 895 1862 895ZM1861 589Q1916 589 1948 551Q1980 514 1980 449Q1980 383 1948 346Q1916 309 1861 309Q1807 309 1775 346Q1743 383 1743 449Q1743 514 1775 551Q1807 589 1861 589ZM2255 705V215H2389V334H2379Q2392 274 2433 242Q2474 210 2542 205L2582 202L2591 319L2513 326Q2454 332 2424 362Q2395 392 2395 446V705ZM2836 715Q2782 715 2740 695Q2698 674 2674 639Q2651 603 2651 559Q2651 505 2679 473Q2707 442 2770 428Q2832 414 2938 414H2989V489H2938Q2896 489 2866 492Q2837 496 2819 503Q2801 510 2792 522Q2784 535 2784 552Q2784 583 2806 602Q2827 622 2866 622Q2897 622 2921 608Q2945 593 2959 568Q2973 543 2973 510V395Q2973 348 2952 328Q2931 308 2881 308Q2840 308 2797 320Q2753 332 2709 358L2671 265Q2697 247 2733 234Q2769 220 2810 212Q2850 205 2886 205Q2960 205 3008 227Q3057 250 3080 295Q3104 341 3104 412V705H2975V604H2983Q2976 638 2956 663Q2936 688 2906 702Q2876 715 2836 715ZM3241 705V215H3375V334H3365Q3378 274 3419 242Q3460 210 3528 205L3568 202L3577 319L3499 326Q3440 332 3410 362Q3381 392 3381 446V705ZM3891 715Q3790 715 3740 666Q3691 616 3691 519V318H3597V215H3691V70H3829V215H3975V318H3829V512Q3829 558 3849 580Q3869 602 3914 602Q3927 602 3942 599Q3957 596 3974 592L3994 693Q3975 703 3946 709Q3918 715 3891 715Z"/></svg></a><a class="link" href="mailto:welcome@fragrart.com">Contact</a></div></header>
+<svg class="trace" id="trace" viewBox="0 0 1438 2576" aria-hidden="true"><path pathLength="1" d="M718.0 1960.1L704.9 1960.0L686.0 1959.9L664.6 1959.7L643.3 1959.4L625.2 1959.1L610.4 1958.7L596.8 1958.0L584.4 1957.4L573.2 1956.8L563.4 1955.9L555.0 1955.1L548.1 1954.2L542.3 1953.2L537.2 1952.1L532.4 1950.7L528.2 1949.2L524.7 1947.6L521.7 1945.7L518.8 1943.6L515.9 1941.3L512.8 1938.7L509.9 1935.7L507.1 1932.6L504.2 1929.3L501.5 1925.6L498.8 1921.6L496.2 1917.4L493.8 1913.0L491.4 1908.4L489.1 1903.6L487.1 1898.7L485.0 1893.6L483.1 1888.3L481.5 1882.9L479.8 1877.5L478.4 1872.0L477.1 1866.5L475.8 1860.9L474.7 1855.1L473.7 1849.2L472.7 1843.3L471.9 1837.2L471.2 1830.9L470.6 1824.6L470.0 1817.9L469.6 1810.3L469.4 1801.9L469.2 1793.5L469.1 1786.3L469.0 1781.2L469.0 1336.7L469.1 1330.2L469.1 1321.0L469.2 1310.3L469.3 1299.5L469.5 1289.6L469.7 1280.8L470.0 1272.3L470.3 1263.9L470.7 1255.7L471.1 1247.8L471.6 1240.0L472.1 1232.6L472.7 1225.3L473.4 1218.2L474.2 1211.2L475.0 1204.3L475.8 1197.4L476.7 1190.7L477.8 1184.2L478.8 1177.7L479.9 1171.4L481.1 1165.3L482.4 1159.2L483.7 1153.2L485.0 1147.4L486.3 1141.5L487.7 1135.9L489.1 1130.2L490.7 1124.6L492.2 1119.1L494.0 1113.7L495.7 1108.4L497.6 1103.1L499.5 1098.0L501.5 1093.0L503.4 1088.2L505.4 1083.5L507.5 1078.9L509.6 1074.4L511.8 1070.0L514.2 1065.6L516.5 1061.4L519.0 1057.2L521.6 1053.0L524.2 1049.0L526.7 1045.1L529.4 1041.3L532.1 1037.5L534.8 1033.8L537.6 1030.2L540.4 1026.8L543.2 1023.3L546.1 1020.0L549.0 1016.7L552.0 1013.5L555.0 1010.2L558.0 1007.1L561.1 1004.1L564.3 1000.9L567.5 997.8L570.9 994.6L574.5 991.3L578.2 988.1L581.7 984.9L585.0 982.1L588.0 979.6L590.7 977.3L593.4 975.1L595.8 972.9L598.4 970.6L601.0 968.2L603.6 965.7L606.1 963.2L608.5 960.7L610.8 958.0L612.8 955.4L614.9 952.9L616.8 950.2L618.4 947.5L620.1 944.5L621.5 941.2L622.9 937.7L624.2 934.1L625.3 930.3L626.2 926.7L627.1 923.0L627.6 919.2L628.1 915.4L628.5 911.6L628.8 907.8L629.0 903.8L629.2 899.4L629.2 895.2L629.3 891.5L629.3 889.0L620.1 888.0L612.8 882.7L613.9 872.3L615.9 757.2L620.1 748.8L635.5 744.7L653.0 743.6L661.3 715.4L666.5 708.1L666.5 709.1L666.5 677.7L667.5 677.7L638.6 675.3L614.9 671.4L606.1 667.3L606.1 656.8L606.4 654.8L607.0 652.1L607.7 649.5L608.3 647.4L609.1 645.3L610.8 643.2L613.5 640.9L617.1 638.4L622.1 635.9L628.7 633.4L636.7 630.8L645.8 628.0L656.3 625.1L668.1 622.2L679.9 619.7L691.5 617.8L703.3 616.3L714.9 615.3L726.5 614.5L737.9 614.2L748.9 614.2L759.8 614.6L770.2 615.5L779.9 616.5L787.9 617.9L795.1 619.5L803.6 621.2L814.5 623.3L826.6 625.7L838.6 628.0L850.1 630.1L861.3 632.2L872.6 634.3L884.5 636.5L896.4 638.6L906.7 640.6L914.9 642.3L921.7 643.8L927.3 645.3L931.3 646.8L934.1 648.3L936.6 650.0L938.9 652.1L941.0 654.3L942.8 656.8L944.1 659.8L945.1 663.0L945.9 665.2L945.9 676.7L937.6 683.0L929.4 685.8L910.8 682.4L891.2 673.5L885.0 670.9L838.6 673.5L803.6 675.9L771.6 677.7L769.5 677.7L769.5 709.1L769.5 708.1L774.7 715.4L783.0 743.6L800.5 744.7L815.9 748.8L820.1 757.2L822.1 872.3L823.2 882.7L815.9 888.0L806.7 889.0L806.7 891.5L806.8 895.2L806.8 899.4L807.0 903.8L807.2 907.8L807.5 911.6L807.9 915.4L808.4 919.2L808.9 923.0L809.8 926.7L810.7 930.3L811.8 934.1L813.1 937.7L814.5 941.2L815.9 944.5L817.6 947.5L819.2 950.2L821.1 952.9L823.2 955.4L825.2 958.0L827.5 960.7L829.9 963.2L832.4 965.7L835.0 968.2L837.6 970.6L840.2 972.9L842.6 975.1L845.3 977.3L848.0 979.6L851.0 982.1L854.3 984.9L857.8 988.1L861.5 991.3L865.1 994.6L868.5 997.8L871.7 1000.9L874.9 1004.1L878.0 1007.1L881.0 1010.2L884.0 1013.5L887.0 1016.7L889.9 1020.0L892.8 1023.3L895.6 1026.8L898.4 1030.2L901.2 1033.8L903.9 1037.5L906.6 1041.3L909.3 1045.1L911.8 1049.0L914.4 1053.0L917.0 1057.2L919.5 1061.4L921.8 1065.6L924.2 1070.0L926.4 1074.4L928.5 1078.9L930.6 1083.5L932.6 1088.2L934.5 1093.0L936.5 1098.0L938.4 1103.1L940.3 1108.4L942.0 1113.7L943.8 1119.1L945.3 1124.6L946.9 1130.2L948.3 1135.9L949.7 1141.5L951.0 1147.4L952.3 1153.2L953.6 1159.2L954.9 1165.3L956.1 1171.4L957.2 1177.7L958.2 1184.2L959.3 1190.7L960.2 1197.4L961.0 1204.3L961.8 1211.2L962.6 1218.2L963.3 1225.3L963.9 1232.6L964.4 1240.0L964.9 1247.8L965.3 1255.7L965.7 1263.9L966.0 1272.3L966.3 1280.8L966.5 1289.6L966.7 1299.5L966.8 1310.3L966.9 1321.0L966.9 1330.2L967.0 1336.7L967.0 1781.2L966.9 1786.3L966.8 1793.5L966.6 1801.9L966.4 1810.3L966.0 1817.9L965.4 1824.6L964.8 1830.9L964.1 1837.2L963.3 1843.3L962.3 1849.2L961.3 1855.1L960.2 1860.9L958.9 1866.5L957.6 1872.0L956.2 1877.5L954.5 1882.9L952.9 1888.3L951.0 1893.6L948.9 1898.7L946.9 1903.6L944.6 1908.4L942.2 1913.0L939.8 1917.4L937.2 1921.6L934.5 1925.6L931.8 1929.3L928.9 1932.6L926.1 1935.7L923.2 1938.7L920.1 1941.3L917.2 1943.6L914.3 1945.7L911.3 1947.6L907.8 1949.2L903.6 1950.7L898.8 1952.1L893.7 1953.2L887.9 1954.2L881.0 1955.1L872.6 1955.9L862.8 1956.8L851.6 1957.4L839.2 1958.0L825.6 1958.7L810.8 1959.1L792.7 1959.4L771.4 1959.7L750.0 1959.9L731.1 1960.0L718.0 1960.1Z"/></svg>
+<div class="cap" id="first"><div class="wrap"><h1>Scent is an architectural layer</h1><p>Olfactory projects shaped by Italian craftsmanship.</p><a class="btn" href="#invitation">Request an invitation</a></div></div>
+<div class="cap says" id="says"><svg class="vap" viewBox="0 0 200 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M118 800C120 690 58 640 68 550C80 450 172 430 158 330C146 250 58 250 62 168C65 108 132 100 124 42C120 18 108 6 96 0"/><path pathLength="1" d="M128 800C134 700 84 640 92 556C102 462 188 420 172 322C160 246 82 244 84 176C86 122 146 104 138 50C134 26 124 12 112 4"/></svg><div class="wrap"><p id="say">We compose fragrance as the defining element of a space. It is the first thing a guest meets and the last thing they forget.</p></div></div>
+<article class="cap room"><div class="wrap"><h2>Villas</h2><p>Collections composed for a single house.</p><svg viewBox="0 0 600 142" aria-hidden="true" stroke="url(#sil0)"><defs><radialGradient id="sil0" gradientUnits="userSpaceOnUse" cx="0" cy="80" r="330"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#f3cf9f"/><stop offset="1" stop-color="#77583b"/></radialGradient></defs><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H70C58 112 62 62 78 26C94 62 98 112 86 140H150V88H126V79H330V55H298V46H474V55H452V140H600"/></svg></div></article>
+<article class="cap room"><div class="wrap"><h2>Yachts</h2><p>A signature that travels with the vessel.</p><svg viewBox="0 0 600 142" aria-hidden="true" stroke="url(#sil1)"><defs><radialGradient id="sil1" gradientUnits="userSpaceOnUse" cx="0" cy="80" r="330"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#f3cf9f"/><stop offset="1" stop-color="#77583b"/></radialGradient></defs><path d="M-1500 130H0"/><path class="far" d="M600 130H2600"/><path class="d" pathLength="1" d="M0 130H34L24 108H99L104 96H82L89 91H160L165 80H141L148 75H217L222 64H199L206 59H261L269 34H281L303 59H338C354 59 364 63 374 69L396 81C410 88 426 94 446 95C498 96 548 91 596 82C584 100 569 117 552 130H600"/><path class="d in" pathLength="1" d="M112 108H452C504 107 548 102 583 95"/><path class="d in" pathLength="1" d="M176 88H402"/><path class="d in" pathLength="1" d="M232 71H372"/></svg></div></article>
+<article class="cap room"><div class="wrap"><h2>Chalets</h2><p>Warmth held in timber and stone.</p><svg viewBox="0 0 600 142" aria-hidden="true" stroke="url(#sil2)"><defs><radialGradient id="sil2" gradientUnits="userSpaceOnUse" cx="0" cy="80" r="330"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#f3cf9f"/><stop offset="1" stop-color="#77583b"/></radialGradient></defs><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H150V87L101 105L97 95L300 20L346 37V12H374V47L503 95L499 105L450 87V140H600"/></svg></div></article>
+<article class="cap room"><div class="wrap"><h2>Hotels</h2><p>Elite hospitality, recognised by scent.</p><svg viewBox="0 0 600 142" aria-hidden="true" stroke="url(#sil3)"><defs><radialGradient id="sil3" gradientUnits="userSpaceOnUse" cx="0" cy="80" r="330"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#f3cf9f"/><stop offset="1" stop-color="#77583b"/></radialGradient></defs><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H110V76H172V42H238V20H362V42H428V76H490V140H600M270 140V112A30 30 0 0 1 330 112V140"/></svg></div></article>
+
+</div></section>
+<div id="veil" aria-hidden="true"></div>
+<style>
 .after{position:relative;z-index:2;background:var(--paper)}
 .craft{display:grid;gap:56px;padding-block:128px}.craft h2{font-size:clamp(56px,7vw,104px)}.craft .t p{margin-top:24px;max-width:44ch}
 .craft img{aspect-ratio:4/5;object-position:50% 58%}
-@media(min-width:860px){.craft{grid-template-columns:5fr 6fr;gap:64px;align-items:center}.plate p{font-size:22px}}
+@media(min-width:860px){.craft{grid-template-columns:5fr 6fr;gap:64px;align-items:center}}
 </style>
-<section aria-label="Where we work">
-<article class="plate"><img src="villa.jpg" width="1452" height="815" style="--f:69% 60%" alt="A villa interior at night, a black bottle on a stone bench"><div class="wrap"><h2>Villas</h2><p>Collections composed for a single house.</p><svg viewBox="0 0 600 142" aria-hidden="true"><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H70C58 112 62 62 78 26C94 62 98 112 86 140H150V88H126V79H330V55H298V46H474V55H452V140H600"/></svg></div></article><div class="pause"></div>
-<article class="plate"><img src="yacht.jpg" width="1452" height="815" style="--f:73% 60%" alt="A superyacht deck at blue hour with a reed diffuser"><div class="wrap"><h2>Yachts</h2><p>A signature that travels with the vessel.</p><svg viewBox="0 0 600 142" aria-hidden="true"><path d="M-1500 130H0"/><path class="far" d="M600 130H2600"/><path class="d" pathLength="1" d="M0 130H34L24 108H99L104 96H82L89 91H160L165 80H141L148 75H217L222 64H199L206 59H261L269 34H281L303 59H338C354 59 364 63 374 69L396 81C410 88 426 94 446 95C498 96 548 91 596 82C584 100 569 117 552 130H600"/><path class="d in" pathLength="1" d="M112 108H452C504 107 548 102 583 95"/><path class="d in" pathLength="1" d="M176 88H402"/><path class="d in" pathLength="1" d="M232 71H372"/></svg></div></article><div class="pause"></div>
-<article class="plate"><img src="chalet.jpg" width="1452" height="815" style="--f:42% 60%" alt="A mountain chalet interior lit by firelight"><div class="wrap"><h2>Chalets</h2><p>Warmth held in timber and stone.</p><svg viewBox="0 0 600 142" aria-hidden="true"><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H150V87L101 105L97 95L300 20L346 37V12H374V47L503 95L499 105L450 87V140H600"/></svg></div></article><div class="pause"></div>
-<article class="plate"><img src="hotel.jpg" width="1452" height="815" style="--f:78% 58%" alt="A hotel lobby at night with black glass diffusers"><div class="wrap"><h2>Hotels</h2><p>Elite hospitality, recognised by scent.</p><svg viewBox="0 0 600 142" aria-hidden="true"><path d="M-1500 140H0"/><path class="far" d="M600 140H2600"/><path class="d" pathLength="1" d="M0 140H110V76H172V42H238V20H362V42H428V76H490V140H600M270 140V112A30 30 0 0 1 330 112V140"/></svg></div></article><div class="pause"></div>
-</section>
 <div class="after">
 <section class="wrap craft"><figure><img loading="lazy" src="leather.jpg" width="732" height="984" alt="Hands wrapping leather around a smoked glass bottle"><figcaption>Leather and glass, finished by hand in Italy</figcaption></figure>
 <div class="t"><h2>Composed in Italy, for the few rooms that deserve it</h2><p>Beyond spaces, we develop luxury cosmetic lines that carry the same signature from the room to the skin.</p></div></section>
 <style>
-.inv{background:var(--paper2)}.inv .wrap{display:grid;gap:48px;padding-block:112px}.inv h2{font-size:clamp(56px,7.4vw,112px)}
-label{display:block;font-size:15px;color:var(--muted);margin-bottom:8px}
-input{width:100%;min-height:52px;border:1px solid var(--muted);border-radius:0;background:var(--paper);color:var(--ink);font:400 18px var(--body);padding:0 16px;-webkit-appearance:none;appearance:none;-webkit-text-security:disc;letter-spacing:.12em}
-form .btn{margin-top:16px;width:100%}#reply{min-height:3.2em;margin-top:20px}
-.env{width:min(100%,300px);margin:0 0 24px -34px;cursor:pointer}.env path{stroke:var(--brass)!important;stroke-width:1.4px!important;fill:var(--paper2)!important}.env .nf{fill:none!important}
+.inv .wrap{display:grid;gap:48px;padding-block:112px}.inv h2{font-size:clamp(56px,7.4vw,112px)}
+.inv{position:relative;z-index:2;background:radial-gradient(90% 420px at 30% 46%,#2a180c,transparent),var(--paper2)}.inv h2{transition:opacity .6s}.inv.opening h2{opacity:.14}
+.side{--w:min(100%,520px);position:relative;max-width:520px;width:100%;margin:0 auto}
+.set{position:relative;width:100%;aspect-ratio:1240/860;margin-top:8px}.set img{display:block;pointer-events:none;-webkit-user-drag:none}.lay{position:absolute;inset:0;width:100%;height:100%}
+#env,#card,#front{position:absolute;inset:0;will-change:transform}#env .lay,#front>.lay{border-radius:3px}
+.shade{position:absolute;inset:0;border-radius:3px;box-shadow:0 2px 3px rgba(0,0,0,.6),0 18px 34px rgba(0,0,0,.5),0 40px 70px rgba(0,0,0,.4)}
+#flap,#lid{position:absolute;left:0;width:100%;height:100%;will-change:transform}#flap{top:0;transform-origin:50% 0}#lid{bottom:100%;transform-origin:50% 100%;visibility:hidden}
+#card{z-index:2;color:#2a1a0f;container-type:inline-size;visibility:hidden}#card>div{position:absolute;inset:1.4% 1.2%;border-radius:2px;overflow:hidden;box-shadow:0 1px 0 #b98a5c,0 2px 0 #6b4526,0 6px 10px rgba(0,0,0,.4),0 28px 60px rgba(0,0,0,.5)}
+#front{z-index:3;pointer-events:none}
+#gleam{position:absolute;left:31.410%;top:9.982%;width:37.179%;height:15.712%;-webkit-mask:url(seal/foil.webp) center/100% 100% no-repeat;mask:url(seal/foil.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,247,226,.95) 50%,transparent 62%) no-repeat;background-size:300% 100%;background-position:110% 0}
+.txt{position:absolute;inset:33% 8% 11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;text-align:center}
+#guest{font:200 15cqw/1 var(--display);text-transform:uppercase;white-space:nowrap;clip-path:inset(-10% 100% -10% 0);-webkit-clip-path:inset(-10% 100% -10% 0)}
+.txt p{font-size:17px;font-size:clamp(16px,4.3cqw,23px);line-height:1.35;opacity:0;white-space:nowrap}
+#seal{position:absolute;left:50%;top:61%;width:29%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+#seal .lay{filter:drop-shadow(0 3px 3px rgba(0,0,0,.65))}#seal .half{visibility:hidden;will-change:transform}
+#seal svg{position:absolute;inset:-9%;width:118%;height:118%;overflow:visible;fill:none;pointer-events:none}#ring{stroke:var(--brass);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1}
+.ck{stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
+#call{stroke:var(--brass);stroke-width:.8;opacity:0;transform-origin:50% 50%;transform-box:fill-box}.ready #call{animation:call 2.6s cubic-bezier(.2,.6,.2,1) infinite}.holding #call{animation:none}@keyframes call{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.28)}}
+.bit{position:absolute;left:50%;top:61%;background:linear-gradient(135deg,#a85c22,#4a200a)}
+#ask{margin-top:32px;display:grid;gap:18px;transition:opacity .5s}#tell{color:var(--ink);min-height:3.2em}#tell.warn{color:#f0b58a}
+label{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+input{width:100%;min-height:52px;border:0;border-bottom:1px solid var(--muted);border-radius:0;background:transparent;color:var(--ink);font:400 19px var(--body);padding:0;-webkit-appearance:none;appearance:none;transition:border-color .3s}input:focus{outline:0;border-color:var(--brass);box-shadow:0 1px 0 var(--brass)}input.miss{border-color:#e08a55}
+input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 60px var(--paper2) inset}
+#sent{position:absolute;left:0;right:0;top:calc(100% - var(--under,220px));display:grid;gap:18px;justify-items:start;opacity:0;visibility:hidden;transition:opacity .7s}#sent.on{opacity:1;visibility:visible}#sent p{color:var(--ink)}
+.again{background:none;border:0;padding:0;min-height:44px;color:var(--ink2);font:400 17px var(--body);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--muted);cursor:pointer}
+@media(min-width:860px){.inv{background:radial-gradient(48% 70% at 72% 42%,#2a180c,transparent),var(--paper2)}}
+@media(orientation:landscape) and (max-height:520px){.inv .wrap{grid-template-columns:1fr 1fr;gap:40px;align-items:start}.inv h2{font-size:13svh}.side{max-width:min(100%,92svh)}}
+
 .contact{overflow:hidden}.contact .wrap{padding-block:72px 32px}
 .fig{height:440px;height:min(64svh,560px);position:relative;overflow:hidden;margin-inline:-24px}
 .stage{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%);cursor:pointer}
 .stage .sg-line{fill:none;stroke:var(--brass);stroke-width:2.8px}.stage .sg-fill{fill:var(--paper);stroke:none}
-.stage:focus-visible{outline:1px solid var(--brass);outline-offset:-8px}.stage,.env{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage:focus-visible{outline:1px solid var(--brass);outline-offset:-8px}.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .plan{position:absolute;left:50%;top:0;height:100%;aspect-ratio:5/4;transform:translateX(-50%);pointer-events:none;fill:none;stroke:var(--brass);opacity:0}
 .plan path{vector-effect:none;stroke-width:.3;stroke-dasharray:1;stroke-dashoffset:1}.plan .trace{stroke-width:.68;stroke-linejoin:round}
 .fig.build .plan{opacity:1}.fig.wait .stage,.fig.build .stage{opacity:0;pointer-events:none}
@@ -102,9 +128,19 @@ form .btn{margin-top:16px;width:100%}#reply{min-height:3.2em;margin-top:20px}
 .pour{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--brass);stroke-width:1.5px;z-index:2}
 .contact h2 a{text-decoration:none}.contact h2 a:hover{color:var(--brass)}.contact p{margin-top:24px;max-width:46ch}
 .foot{display:flex;justify-content:space-between;gap:20px;margin-top:72px;padding-top:24px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
-@media(min-width:860px){.inv .wrap{grid-template-columns:7fr 4fr;gap:96px;align-items:end}.contact .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;column-gap:48px;padding-top:96px}.fig{order:2;margin:0;height:min(76svh,640px)}.foot{grid-column:1/-1;order:3}.contact h2{font-size:clamp(100px,13vw,176px)}}
+@media(min-width:860px){.inv .wrap{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.contact .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;column-gap:48px;padding-top:96px}.fig{order:2;margin:0;height:min(76svh,640px)}.foot{grid-column:1/-1;order:3}.contact h2{font-size:clamp(100px,13vw,176px)}}
 </style>
-<section class="inv" id="invitation"><div class="wrap"><h2>Commissions are accepted by invitation or careful selection</h2><div class="side"><div class="env" id="env" data-hairline role="img" aria-label="Line drawing of an envelope"></div><form id="gate" autocomplete="off" novalidate><label for="code">Invitation code</label><input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go"><button class="btn" type="submit">Enter</button><p id="reply" aria-live="polite"></p></form></div></div></section>
+<section class="inv" id="invitation"><div class="wrap"><h2>Commissions are accepted by invitation or careful selection</h2><div class="side" id="letter"><div class="set" id="set">
+<div id="env"><div class="shade"></div><div id="lid"><img class="lay" src="seal/flapin.webp" alt=""></div><img class="lay" src="seal/liner.webp" alt=""></div>
+<div id="card"><div><img class="lay" src="seal/card.webp" alt="Card stamped with the Fragrart name in brass"><span id="gleam"></span><div class="txt" id="txt" aria-live="polite"><span id="guest"></span><p>You are invited into<br>the exclusive world of Fragrart</p></div></div></div>
+<div id="front"><img class="lay" src="seal/pocket.webp" alt=""><div id="flap"><img class="lay" src="seal/flap.webp" alt=""></div>
+<button type="button" id="seal" aria-label="Press and hold the wax seal to send your request" aria-describedby="tell"><img class="lay" id="whole" src="seal/seal.webp" alt=""><img class="lay half" id="hl" src="seal/sealL.webp" alt=""><img class="lay half" id="hr" src="seal/sealR.webp" alt="">
+<svg viewBox="-9 -9 118 118" aria-hidden="true"><circle id="call" cx="50" cy="50" r="46"/><circle id="ring" pathLength="1" cx="50" cy="50" r="50" transform="rotate(-90 50 50)"/><path class="ck" pathLength="1" stroke="#ffb978" stroke-width=".9" opacity=".55" transform="translate(.55 .3)" d="M48.69 14.43L43.65 21.73L49.18 29.02L51.1 36.31L47.82 43.6L49.42 50.89L49.99 58.18L48.68 65.48L53.3 72.77L52.26 80.06L53.58 87.35"/><path class="ck" pathLength="1" stroke="#1c0a02" stroke-width=".95" d="M48.69 14.43L43.65 21.73L49.18 29.02L51.1 36.31L47.82 43.6L49.42 50.89L49.99 58.18L48.68 65.48L53.3 72.77L52.26 80.06L53.58 87.35"/><path class="ck b2" pathLength="1" stroke="#1c0a02" stroke-width=".6" d="M49 36L58 33L63 37L72 34"/><path class="ck b2" pathLength="1" stroke="#1c0a02" stroke-width=".6" d="M51 62L43 66L39 64L30 70"/></svg></button></div></div>
+<form id="ask" novalidate><p id="tell" aria-live="polite">Leave your name and contact, then press and hold the seal to send your request.</p>
+<div><label for="nm">Name</label><input id="nm" name="name" type="text" maxlength="36" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next"></div>
+<div><label for="ct">Email or phone</label><input id="ct" name="contact" type="text" inputmode="email" maxlength="80" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"></div></form>
+<div id="sent"><p>Your request is written. Send the email to complete it.</p><a class="btn" id="open" href="mailto:welcome@fragrart.com">Send the email</a><button type="button" class="again" id="again">Seal it again</button></div></div>
+</div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="fig"><div class="stage" id="stage" data-hairline role="button" tabindex="0" aria-label="Press the pump of the Fragrart bottle"></div><p class="secret" id="secret" aria-live="polite"></p><svg class="plan" viewBox="0 0 400 320" aria-hidden="true"><g><path pathLength="1" style="--i:0" d="M200 4V316"/><path pathLength="1" style="--i:1" d="M118 17.4H282"/><path pathLength="1" style="--i:2" d="M134 36.0H266"/><path pathLength="1" style="--i:3" d="M134 51.9H266"/><path pathLength="1" style="--i:4" d="M134 65.3H266"/><path pathLength="1" style="--i:5" d="M118 93.8H282"/><path pathLength="1" style="--i:6" d="M134 169.2H266"/><path pathLength="1" style="--i:7" d="M134 268.6H266"/><path pathLength="1" style="--i:8" d="M118 303.7H282"/><path pathLength="1" style="--i:9" d="M150.5 80V314"/><path pathLength="1" style="--i:10" d="M249.5 80V314"/><path pathLength="1" style="--i:11" d="M179.3 34V96"/><path pathLength="1" style="--i:12" d="M220.7 34V96"/><path pathLength="1" style="--i:13" d="M150.5 169.2a49.5 49.5 0 1 0 99.0 0a49.5 49.5 0 1 0 -99.0 0M150.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M217.5 287.7a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/><path pathLength="1" style="--i:14" d="M122 17.4V303.7M119 20.4L125 14.4M119 96.8L125 90.8M119 306.7L125 300.7M150.5 311H249.5M147.5 314L153.5 308M246.5 314L252.5 308"/></g><path class="trace" pathLength="1" d="M200.00 303.68L197.40 303.66L193.65 303.64L189.38 303.60L185.14 303.54L181.55 303.47L178.60 303.39L175.89 303.27L173.43 303.15L171.22 303.02L169.25 302.86L167.59 302.70L166.22 302.51L165.07 302.33L164.04 302.10L163.10 301.83L162.26 301.55L161.56 301.22L160.97 300.85L160.39 300.44L159.82 299.99L159.21 299.48L158.63 298.90L158.06 298.29L157.48 297.63L156.95 296.91L156.42 296.14L155.90 295.32L155.41 294.45L154.94 293.55L154.49 292.61L154.08 291.65L153.67 290.64L153.30 289.60L152.97 288.55L152.65 287.49L152.36 286.42L152.09 285.33L151.85 284.23L151.62 283.10L151.42 281.95L151.23 280.78L151.07 279.59L150.92 278.36L150.80 277.11L150.70 275.80L150.62 274.32L150.57 272.66L150.53 271.02L150.51 269.61L150.49 268.62L150.49 181.50L150.51 180.23L150.51 178.42L150.53 176.33L150.55 174.20L150.59 172.28L150.64 170.55L150.70 168.87L150.74 167.23L150.82 165.63L150.90 164.07L151.00 162.56L151.11 161.10L151.23 159.67L151.37 158.27L151.52 156.90L151.68 155.55L151.85 154.19L152.03 152.88L152.24 151.61L152.44 150.34L152.67 149.11L152.89 147.90L153.16 146.71L153.40 145.54L153.67 144.39L153.94 143.25L154.20 142.14L154.49 141.03L154.80 139.93L155.11 138.86L155.45 137.79L155.80 136.75L156.17 135.72L156.56 134.72L156.95 133.74L157.34 132.79L157.73 131.87L158.14 130.97L158.57 130.09L159.00 129.22L159.47 128.36L159.94 127.54L160.44 126.72L160.95 125.90L161.46 125.12L161.97 124.35L162.51 123.61L163.04 122.87L163.57 122.13L164.12 121.43L164.68 120.76L165.25 120.08L165.83 119.43L166.40 118.79L167.00 118.16L167.59 117.52L168.18 116.90L168.80 116.31L169.43 115.69L170.07 115.08L170.75 114.44L171.46 113.81L172.20 113.17L172.90 112.56L173.56 112.00L174.15 111.51L174.68 111.06L175.22 110.63L175.71 110.20L176.22 109.75L176.73 109.28L177.25 108.79L177.76 108.29L178.23 107.80L178.68 107.29L179.09 106.78L179.50 106.29L179.87 105.75L180.20 105.22L180.53 104.62L180.81 103.99L181.10 103.29L181.34 102.60L181.57 101.86L181.75 101.14L181.92 100.42L182.02 99.68L182.12 98.93L182.21 98.19L182.27 97.45L182.31 96.65L182.35 95.79L182.35 94.97L182.37 94.25L182.37 93.76L180.53 93.56L179.09 92.53L179.30 90.48L179.71 67.93L180.53 66.29L183.60 65.47L187.09 65.27L188.72 59.73L189.75 58.30L190.37 56.04L191.59 56.04L191.59 51.94L194.26 51.94L194.26 35.95L189.75 35.95L189.75 29.80L189.96 29.80L184.22 29.33L179.50 28.57L177.76 27.75L177.76 25.70L177.82 25.31L177.92 24.78L178.06 24.27L178.19 23.86L178.35 23.45L178.68 23.04L179.21 22.58L179.93 22.09L180.94 21.60L182.25 21.11L183.83 20.60L185.65 20.06L187.74 19.49L190.08 18.91L192.41 18.42L194.73 18.05L197.07 17.77L199.38 17.56L201.68 17.42L203.96 17.36L206.15 17.36L208.30 17.44L210.37 17.60L212.30 17.81L213.90 18.07L215.33 18.38L217.01 18.73L219.19 19.14L221.59 19.61L223.99 20.06L226.26 20.47L228.50 20.88L230.75 21.29L233.11 21.72L235.47 22.13L237.51 22.52L239.16 22.85L240.51 23.16L241.62 23.45L242.41 23.73L242.97 24.04L243.46 24.37L243.93 24.78L244.34 25.21L244.69 25.70L244.96 26.29L245.16 26.91L245.31 27.34L245.31 29.59L243.66 30.82L242.03 31.38L238.34 30.72L234.44 28.98L233.21 28.47L223.99 28.98L217.01 29.45L210.66 29.80L210.25 29.80L210.25 35.95L205.74 35.95L205.74 51.94L208.41 51.94L208.41 56.04L209.63 56.04L210.25 58.30L211.28 59.73L212.91 65.27L216.40 65.47L219.47 66.29L220.29 67.93L220.70 90.48L220.91 92.53L219.47 93.56L217.63 93.76L217.63 94.25L217.65 94.97L217.65 95.79L217.69 96.65L217.73 97.45L217.79 98.19L217.88 98.93L217.98 99.68L218.08 100.42L218.25 101.14L218.43 101.86L218.66 102.60L218.90 103.29L219.19 103.99L219.47 104.62L219.80 105.22L220.13 105.75L220.50 106.29L220.91 106.78L221.32 107.29L221.77 107.80L222.24 108.29L222.75 108.79L223.27 109.28L223.78 109.75L224.29 110.20L224.78 110.63L225.32 111.06L225.85 111.51L226.44 112.00L227.10 112.56L227.80 113.17L228.54 113.81L229.25 114.44L229.93 115.08L230.57 115.69L231.20 116.31L231.82 116.90L232.41 117.52L233.00 118.16L233.60 118.79L234.17 119.43L234.75 120.08L235.32 120.76L235.88 121.43L236.43 122.13L236.96 122.87L237.49 123.61L238.03 124.35L238.54 125.12L239.05 125.90L239.56 126.72L240.06 127.54L240.53 128.36L241.00 129.22L241.43 130.09L241.86 130.97L242.27 131.87L242.66 132.79L243.05 133.74L243.44 134.72L243.83 135.72L244.20 136.75L244.55 137.79L244.89 138.86L245.20 139.93L245.51 141.03L245.80 142.14L246.06 143.25L246.33 144.39L246.60 145.54L246.84 146.71L247.11 147.90L247.33 149.11L247.56 150.34L247.76 151.61L247.97 152.88L248.15 154.19L248.32 155.55L248.48 156.90L248.63 158.27L248.77 159.67L248.89 161.10L249.00 162.56L249.10 164.07L249.18 165.63L249.26 167.23L249.30 168.87L249.36 170.55L249.41 172.28L249.45 174.20L249.47 176.33L249.49 178.42L249.49 180.23L249.51 181.50L249.51 268.62L249.49 269.61L249.47 271.02L249.43 272.66L249.38 274.32L249.30 275.80L249.20 277.11L249.08 278.36L248.93 279.59L248.77 280.78L248.58 281.95L248.38 283.10L248.15 284.23L247.91 285.33L247.64 286.42L247.35 287.49L247.03 288.55L246.70 289.60L246.33 290.64L245.92 291.65L245.51 292.61L245.06 293.55L244.59 294.45L244.10 295.32L243.58 296.14L243.05 296.91L242.52 297.63L241.94 298.29L241.37 298.90L240.79 299.48L240.18 299.99L239.61 300.44L239.03 300.85L238.44 301.22L237.74 301.55L236.90 301.83L235.96 302.10L234.93 302.33L233.78 302.51L232.41 302.70L230.75 302.86L228.78 303.02L226.57 303.15L224.11 303.27L221.40 303.39L218.45 303.47L214.86 303.54L210.62 303.60L206.35 303.64L202.60 303.66L200.00 303.68Z"/></svg></div>
 <div><h2><a href="mailto:welcome@fragrart.com"><span id="wel">welcome@</span><br>fragrart.com</a></h2><p>To connect with Fragrart, request accreditation at the address above. Tell us who you are and the space you have in mind.</p></div>
 <svg class="pour" id="pour" aria-hidden="true"></svg><div class="foot"><span>Fragrart, olfactory architecture, Italy</span><span>© 2026</span></div></div></section>
@@ -112,11 +148,9 @@ form .btn{margin-top:16px;width:100%}#reply{min-height:3.2em;margin-top:20px}
 <style>
 /* asked for less motion: nothing slides, drifts or moves by itself; lines, light and the bottle still work */
 @keyframes glow{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .wrap>*{animation-name:glow}.secret span{transform:none;animation-name:glow}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.secret span{transform:none;animation-name:glow}}
 /* phone on its side */
 @media(orientation:landscape) and (max-height:520px){
-.hero{min-height:0}.pic{left:auto;right:3%;top:52%;transform:translateY(-50%);width:80svh;min-width:0}.hero::after{background:linear-gradient(to top,var(--paper),var(--clear) 24%)}.hero .wrap{padding-bottom:20px}h1{font-size:15.5svh;max-width:5em}.hero p{margin:8px 0 12px;font-size:16px}.hero .btn{min-height:44px}
-.say p{font-size:13.5svh}.plate h2{font-size:27svh}.plate p{margin-top:4px;font-size:16px}.plate svg{max-width:300px;margin-top:8px}.plate .wrap{bottom:calc(16px + 100lvh - 100svh)}
 .craft,.inv .wrap{padding-block:64px}.craft{grid-template-columns:4fr 6fr;gap:40px;align-items:center}
 .contact .wrap{display:grid;grid-template-columns:7fr 5fr;align-items:center;column-gap:32px;padding-top:24px}.fig{order:2;margin:0;height:84svh}.foot{grid-column:1/-1;order:3;margin-top:32px}.contact h2{font-size:21svh}.contact p{margin-top:12px;font-size:15px}.contact .secret{font-size:7.4svh;width:26svh}}
 </style>
@@ -1000,45 +1034,212 @@ function sagoma(stage, onDrop = () => {}, calm = false) {
     }, { threshold: [0, 0.46] }).observe(fig);
   }
 }
-/* Envelope: opens when it comes into view, and closes and opens again at a touch */
-function envelope(stage) {
-  const { spring, stepS, mk, pointer, register, poly, open, lerp } = HL;
-  const svg = mk("svg", { viewBox: "40 40 320 240", "aria-hidden": "true" }, stage);
-  const L = 80, R = 320, T = 140, B = 268, M = 200;
-  const behind = mk("path", {}, svg), card = mk("path", {}, svg), rule = mk("path", { class: "nf" }, svg);
-  mk("path", { d: poly([[L, T], [M, T + 74], [R, T], [R, B - 6], [R - 2, B - 2], [R - 6, B], [L + 6, B], [L + 2, B - 2], [L, B - 6]]) }, svg);
-  mk("path", { class: "nf", d: open([[L + 3, B - 3], [M - 28, T + 57]]) + open([[R - 3, B - 3], [M + 28, T + 57]]) }, svg);
-  const front = mk("path", {}, svg);
-  const o = spring(0, { k: 46, c: 13 });
-  const draw = (t) => {
-    const flap = poly([[L, T], [M, lerp(T + 82, T - 82, t)], [R, T]]), up = t > 0.5, rise = Math.max(0, (t - 0.5) * 2) * 44;
-    behind.setAttribute("d", up ? flap : ""); front.setAttribute("d", up ? "" : flap);
-    card.setAttribute("d", poly([[L + 16, T + 40 - rise - 36], [R - 16, T + 40 - rise - 36], [R - 16, B - 12], [L + 16, B - 12]]));
-    rule.setAttribute("d", up ? open([[M - 34, T + 26 - rise], [M + 34, T + 26 - rise]]) : "");
-  };
-  const loop = register(stage, (dt) => { const m = stepS(o, dt); draw(o.x); return m; });
-  pointer(stage, { move() {}, down() { o.t = o.t > 0.5 ? 0 : 1; loop.wake(); }, leave() {} });
-  new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); setTimeout(() => { o.t = 1; loop.wake(); }, 350); } }, { threshold: 0.9 }).observe(stage);
-}
-envelope(document.getElementById('env'));
 /* the figures only move when touched, so their springs stay on even when less motion is asked for */
 HL.setReducedMotion(false);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => HL.setReducedMotion(false));
+// how the drops move: they hang, creep, slip a little, stop again. Pixels of the photograph, seconds
+const HW=[105, 89, 91, 96, 109, 130, 153, 172, 188, 201, 211, 219, 226, 231, 236, 240, 243, 245, 246, 248, 248, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 249, 248, 246, 242, 237, 230, 220, 204, 150],hwAt=(y)=>{const k=Math.max(0,Math.min(HW.length-1.001,(y-880)/20)),i=k|0;return HW[i]+(HW[i+1]-HW[i])*(k-i)};
+function rain(n){
+  const R=Math.random,D=new Float32Array(n*4),W=new Float32Array(n*3),L=[];
+  const born=(d,first)=>{const slot=d.i;d.u=(-.82+1.64*(slot+.15+.7*R())/n);d.s=R()*10;d.y0=d.y=Math.abs(d.u)<.57?1450+R()*(first?300:120):1010+R()*(first?620:330);d.r=10+R()*5.5;d.a=0;d.v=0;d.t=0;d.wait=first?R()*2.2:1+R()*4;d.go=0;d.out=0};
+  for(let i=0;i<n;i++){const d={i};born(d,true);L.push(d)}
+  const step=(dt)=>{for(const d of L){
+    if(d.wait>0){d.wait-=dt;d.a=Math.min(1,d.a+dt*.8);d.go=0}
+    else if(d.t<=0){const slip=R()<.22;d.go=slip?95+R()*70:16+R()*26;d.t=slip?.5+R()*.8:1.4+R()*3;if(R()<.24){d.wait=.5+R()*1.6;d.t=0}}
+    d.t-=dt;d.v+=(d.go-d.v)*Math.min(1,dt*(d.go>d.v?1.6:4));d.y+=d.v*dt;
+    if(d.y>1915)d.out+=dt*.7;if(d.out>=1)born(d);
+    const o=d.i*4,a=Math.min(d.a,1-d.out);D[o]=718+d.u*hwAt(d.y)+3.2*Math.sin(d.y/47+d.s*9)+1.6*Math.sin(d.y/19+d.s*23);D[o+1]=d.y;D[o+2]=d.r*(1+Math.min(.12,d.v/900));D[o+3]=a;W[d.i*3]=d.y0;W[d.i*3+1]=d.u;W[d.i*3+2]=d.s;}};
+  return{D,W,step};
+}
+function glkit(cv,fs,opt){const gl=cv.getContext('webgl',opt);if(!gl)return null;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const c={},u=(n)=>n in c?c[n]:(c[n]=gl.getUniformLocation(p,n));let unit=0;
+  const tex=(n,src,w,h)=>{const k=unit++;gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+    for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.uniform1i(u(n),k)};
+  const slot=(n)=>{const k=unit++,w=(src)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(3));for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)},x=gl.createTexture();w(null);gl.uniform1i(u(n),k);return w};
+  const curve=()=>{const a=new Uint8Array(64);for(let i=0;i<64;i++)a[i]=Math.round(hwAt(880+i/63*1080));tex('uHw',a,1,64)};
+  return{gl,u,tex,slot,curve,draw:()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+const picture=(src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+
+/* One light. It crosses the bottle, reads the sentence, then carries each place across the next and draws its outline */
 {
-const $=i=>document.getElementById(i);
-$('gate').onsubmit=e=>{e.preventDefault();const v=$('code').value.trim();$('code').value='';$('code').blur();$('reply').innerHTML=!v?'Enter the code printed on your invitation.':'This code is not recognised. Request accreditation at <a href="mailto:welcome@fragrart.com">welcome@fragrart.com</a>.'};
-// scroll-linked: words light up and each place settles, exactly in step with the finger
+const $=(i)=>document.getElementById(i),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+const film=$('film'),stick=$('stick'),cv=$('lens'),N=6,SRC=['candle.jpg','villa.jpg','yacht.jpg','chalet.jpg','hotel.jpg'],A=2.65,GO=.8,LEN=1.8,END=A+4*LEN;       // in screens of scroll
+const FOC=[[.5,.5],[.69,.6],[.73,.6],[.42,.6],[.78,.58]],SZ=[[1438,2576],[1452,815],[1452,815],[1452,815],[1452,815]];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,water=rain(N);
+const words=(()=>{const p=$('say');p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');return[...p.children]})();
+const first=$('first'),says=$('says'),vap=[...document.querySelectorAll('.vap path')],trace=$('trace'),mark=stick.querySelector('.logo svg'),lamp=$('lamp');
+// a soft halo rides on each outline, only where the light is
+document.querySelectorAll('.room svg').forEach((v,i)=>{const g=v.querySelector('radialGradient'),h=g.cloneNode(true);h.id='halo'+i;h.setAttribute('r',170);h.innerHTML='<stop offset="0" stop-color="#ffd9a6"/><stop offset=".45" stop-color="#f0a860" stop-opacity=".45"/><stop offset="1" stop-color="#f0a860" stop-opacity="0"/>';g.after(h);const d=v.querySelector('.d:not(.in)');for(const[w,o]of[[15,.12],[7,.26]]){const c=d.cloneNode();c.setAttribute('style',`stroke:url(#halo${i});stroke-width:${w};opacity:${o};stroke-linejoin:round`);d.before(c)}});
+const rooms=[...document.querySelectorAll('.room')].map((e,i)=>({e,d:[...e.querySelectorAll('.d')],g:[...e.querySelectorAll('radialGradient')],a:A+i*LEN,t:-1}));
+let k=null,flat=null,t0=performance.now(),ready=0,s=0,drag=0,dragT=0,px=null,last=0,vw=0,vh=0,q=1,slow=0,frames=0,on=true,raf=0,lit=-1;
+try{k=glkit(cv,`precision highp float;
+#define N ${N}
+uniform sampler2D uHw,T0,T1,T2,T3,T4;uniform vec2 S;uniform vec4 M0,M1,M2,M3,M4;uniform float L,K,Q,Qn,Dim,Wide,Side,Wake;
+vec3 photo(vec2 p){return texture2D(T0,p/vec2(1438.,2576.)).rgb;}
+// running water. P is a point in pixels of the photograph (1438 x 2576, y down); photo(P) reads it
+uniform vec4 D[N];   // x at the drop, y, radius, how present
+uniform vec3 W[N];   // where its wet path begins, side (-1..1), seed
+float hwid(float y){return texture2D(uHw,vec2(.5,clamp((y-880.)/1080.,.004,.996))).r*255.;}
+float way(float y,vec3 w){return 718.+w.y*hwid(y)+3.2*sin(y/47.+w.z*9.)+1.6*sin(y/19.+w.z*23.);}
+float hash(float n){n=fract(n*.1031);n*=n+33.33;n*=n+n;return fract(n);}
+// rgb = colour of the water at P, a = how much of it covers the glass
+vec4 water(vec2 P){
+  vec4 o=vec4(0.);
+  for(int i=0;i<N;i++){
+    vec4 d=D[i];vec3 w=W[i];if(d.w<=0.||abs(P.x-d.x)>46.)continue;
+    // the wet path: a thin lens that dries from the top, with a few beads left on it
+    float span=d.y-P.y;
+    if(span>0.&&P.y>w.x){
+      float dx=P.x-way(P.y,w),tw=d.z*.46,e=dx/tw,fade=exp(-span/210.)*smoothstep(w.x,w.x+26.,P.y)*d.w;
+      if(abs(e)<1.){float a=(1.-smoothstep(.72,1.,abs(e)))*fade;vec3 c=photo(P-vec2(dx*2.4,-5.))*(1.06+.26*smoothstep(.35,.9,e)-.3*smoothstep(.45,.95,-e))+vec3(1.,.74,.46)*.075*smoothstep(.2,.8,e);o=mix(o,vec4(c,1.),a*.8);}
+      float cell=floor(P.y/34.),h=hash(cell+w.z*57.);
+      if(h>.38&&span>30.){vec2 c=vec2(way(P.y,w)+(hash(cell+3.)-.5)*tw,(cell+.3+.4*h)*34.);float r=1.7+2.6*hash(cell+7.),q=length((P-c)*vec2(1.,.86))/r;
+        if(q<1.){vec2 m=(P-c)/r;float f=smoothstep(w.x,w.x+30.,P.y)*exp(-span/420.)*d.w;vec3 k=photo(c-m*r*2.)*(.5+.5*sqrt(1.-q*q))+vec3(.9,.78,.6)*smoothstep(.42,.0,length(m-vec2(-.3,-.38)))*.6;o=mix(o,vec4(k,1.),(1.-smoothstep(.75,1.,q))*f);}}
+    }
+    // the drop: narrower above, full below; it shows the scene behind it upside down
+    vec2 m=(P-d.xy)/d.z;m.y=m.y>0.?m.y/1.08:m.y/1.7;m.x/=1.-.42*smoothstep(0.,1.,-m.y);
+    float q=length(m);
+    if(q<1.){
+      float z=sqrt(1.-q*q);
+      vec3 c=photo(d.xy-m*d.z*vec2(3.4,2.6)*(1.1-.5*z));
+      c*=mix(.34,1.12,smoothstep(0.,.75,z));
+      c+=photo(vec2(d.x,d.y-40.))*.5*smoothstep(.25,.95,m.y)*smoothstep(1.,.7,q);
+      c+=vec3(1.,.72,.42)*.34*smoothstep(.45,.9,m.y+.35*m.x)*smoothstep(1.02,.8,q);
+      c+=vec3(1.,.93,.82)*.95*smoothstep(.26,.04,length((m-vec2(-.3,-.36))*vec2(1.,.7)));
+      o=mix(o,vec4(c,1.),smoothstep(1.,.86,q)*d.w);
+    }
+  }
+  return o;
+}
+
+float grit(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float g(float x){return exp(-x*x);}
+vec3 bottle(vec2 f){
+  vec2 P=f*M0.xy+M0.zw;if(P.y<0.||P.y>2576.||P.x<0.||P.x>1438.)return vec3(0.);
+  float hw=hwid(P.y),dx=P.x-718.,n=dx/hw,in_=smoothstep(0.,6.,hw-abs(dx))*step(884.,P.y)*(1.-smoothstep(1935.,1962.,P.y));
+  vec3 c=photo(P);float wet=0.;if(in_>0.){vec4 w=water(P);wet=w.a*in_;c=mix(c,w.rgb,wet);}
+  float lum=dot(c,vec3(.33)),pool=g((dx-L*520.)/520.*.95);
+  vec3 o=c*(.10+1.15*pool);
+  if(in_>0.){
+    float nl=clamp(L,-1.35,1.35),dn=n-nl*.86,edge=sqrt(max(0.,1.-n*n)),tall=smoothstep(960.,1130.,P.y)*(1.-smoothstep(1700.,1900.,P.y));
+    float hot=g(dn/(.045+.05*edge))*tall*step(abs(nl),1.34),halo=g(dn/.34),twin=g((n+nl*.8)/.03)*tall*.22;
+    float label=smoothstep(536.,541.,P.x)*(1.-smoothstep(900.,960.,P.x))*smoothstep(1255.,1260.,P.y)*(1.-smoothstep(1790.,1800.,P.y));
+    vec3 glass=c*(.16+1.25*halo+.5*pool)+vec3(1.,.72,.42)*(hot*mix(.62,.13,label)+twin*mix(1.,.3,label))*(.75+.5*lum/(lum+.12))*(.55+.45*edge)+vec3(1.,.8,.55)*halo*.03*edge;
+    float ink=smoothstep(.22,.5,lum)*smoothstep(1340.,1352.,P.y)*(1.-smoothstep(1424.,1436.,P.y))*smoothstep(590.,598.,P.x)*(1.-smoothstep(842.,850.,P.x));
+    glass=mix(glass,vec3(.93,.87,.8)*(.10+1.15*g(dn/.26))*smoothstep(.12,.62,lum)*1.2,ink*(1.-wet*.6));
+    o=mix(o,glass,in_);}
+  float side=mix(1.,smoothstep(0.,300.,P.x)*(1.-smoothstep(1130.,1438.,P.x)),Side);
+  return o*side*(1.-smoothstep(2150.,2560.,P.y))*Dim;
+}
+vec3 room(sampler2D t,vec2 f,vec4 m,float lx,vec3 grade,float amb){vec3 c=texture2D(t,f*m.xy+m.zw).rgb;float a=g((f.x/S.x-lx)/.42),lum=dot(c,vec3(.33));return c*grade*(amb+1.35*a)+c*vec3(1.,.66,.34)*a*lum*1.1;}
+vec3 scene(float i,vec2 f,float lx){
+  if(i<.5)return bottle(f);
+  if(i<1.5)return room(T1,f,M1,lx,vec3(1.3,.98,.7),.5);
+  if(i<2.5)return room(T2,f,M2,lx,vec3(1.06,1.,.98),.55);
+  if(i<3.5)return room(T3,f,M3,lx,vec3(1.08,.95,.82),.42);
+  return room(T4,f,M4,lx,vec3(.98,.95,.94),.4);}
+void main(){
+  vec2 f=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);float x=f.x/S.x,y=f.y/S.y,i=floor(K),t=fract(K),e=mix(-.45,1.45,t),sl=x+(y-.5)*.10;
+  vec3 c;
+  if(t<=0.)c=scene(i,f,Q);
+  else{float m=smoothstep(e+.20,e-.20,sl),nx=mix(e,Qn,smoothstep(.35,1.,t));c=m>.995?scene(i+1.,f,nx):m<.005?scene(i,f,Q):mix(scene(i,f,Q),scene(i+1.,f,nx),m);
+    float b=g((sl-e)/.13);c+=c*vec3(1.,.72,.42)*b*1.5+vec3(1.,.62,.3)*b*.05;}
+  float fl=smoothstep(.46,1.,y);c*=1.-.88*fl*mix(1.,smoothstep(.75,.2,x),Wide*step(K,.02));
+  c/=1.+max(0.,max(c.r,max(c.g,c.b))-.92)*.8;
+  c=c*Wake+vec3(.039,.0235,.0118)*(1.-smoothstep(0.,.09,max(c.r,max(c.g,c.b))*Wake));
+  gl_FragColor=vec4(c+(grit(gl_FragCoord.xy)-.5)/170.,1.);
+}`,{alpha:false,antialias:false,powerPreference:'high-performance'})}catch(e){k=null}
+/* no WebGL, or the phone took it back: the same photographs, one over the other */
+const plain=()=>{if(flat)return;k=null;cv.style.display='none';stick.classList.add('nogl');flat=SRC.map((u,i)=>{const m=new Image();m.src=u;m.alt='';m.className='flat';m.style.objectPosition=FOC[i][0]*100+'% '+FOC[i][1]*100+'%';stick.insertBefore(m,cv);return m});ready=ready||performance.now()};
+if(k){
+  k.curve();const put=SRC.map((_,i)=>k.slot('T'+i));
+  picture(SRC[0]).then((m)=>{if(!k)return;put[0](m);ready=performance.now();wake();return SRC.slice(1).reduce((p,u,i)=>p.then(()=>picture(u)).then((m)=>{if(k)put[i+1](m)}),Promise.resolve())}).catch(plain);
+  cv.addEventListener('webglcontextlost',(e)=>{e.preventDefault();plain();wake()});
+}else plain();
+const at=()=>clamp((scrollY-film.offsetTop)/Math.max(1,film.offsetHeight-stick.offsetHeight))*END;
+function fit(){vw=innerWidth;vh=stick.offsetHeight;const wide=vw/vh>.8,z=wide?vh*1.42/2576:Math.min(vw,vh*.62)/1438*1.04,ox=wide?718-vw*.7/z:718-vw/2/z,oy=wide?1290-vh*.5/z:1290-innerHeight*.35/z;
+  trace.style.cssText=`left:${-ox*z}px;top:${-oy*z}px;width:${1438*z}px;height:${2576*z}px`;
+  if(!k)return;const r=Math.min(devicePixelRatio||1,2)*q,W=Math.round(vw*r),H=Math.round(vh*r),u=(n,...v)=>k.gl['uniform'+v.length+'f'](k.u(n),...v);cv.width=W;cv.height=H;k.gl.viewport(0,0,W,H);u('S',W,H);u('Wide',wide?1:0);u('Side',wide||vw/z>1440?1:0);u('M0',1/z/r,1/z/r,ox,oy);
+  SZ.forEach(([iw,ih],i)=>{if(!i)return;const c=Math.max(W/iw,H/ih);u('M'+i,1/c/iw,1/c/ih,(iw-W/c)*FOC[i][0]/iw,(ih-H/c)*FOC[i][1]/ih)})}
+addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(stick.offsetHeight-vh)>2){fit();wake()}});
+stick.addEventListener('pointerdown',(e)=>{px=e.clientX});stick.addEventListener('pointermove',(e)=>{dragT=e.pointerType==='mouse'?(e.clientX/innerWidth-.5)*.4:px!==null?clamp((e.clientX-px)/innerWidth*1.6,-1,1):0},{passive:true});
+for(const n of['pointerup','pointercancel'])addEventListener(n,(e)=>{px=null;if(e.pointerType!=='mouse')dragT=0});
+const show=(e,o)=>{o=o<.01?0:o;if(e.o!==o){e.o=o;e.style.opacity=o;e.style.visibility=o?'visible':'hidden'}};
+function frame(t){raf=on&&!document.hidden?requestAnimationFrame(frame):0;const dt=Math.min(.05,(t-last)/1000);last=t;
+  s+=(at()-s)*(calm?1:1-Math.exp(-dt*10));drag+=(dragT-drag)*(1-Math.exp(-dt*5));
+  const age=ready?t-ready:0,a=calm&&ready?1:ss(1500,4300,age),since=t-t0;
+  // which place, and how far the light has carried the next one in
+  const n=s<A?0:Math.min(4,1+Math.floor((s-A)/LEN)),f=n?(s-A-(n-1)*LEN)/GO:1,K=n&&f<1?n-1+clamp(f,.0001,.9999):n,into=(i)=>i<1?0:clamp((s-(A+(i-1)*LEN+.55))/1.15),lx=(i)=>.1+.8*into(i)+drag*.5;
+  const back=ss(1.02,1.45,s),L=(-1.7+1.42*a)+1.68*ss(0,1.02,s)-2.75*back+2.6*ss(1.42,2.6,s)+drag,dim=1-.72*ss(.72,1.15,s);
+  if(k){const gl=k.gl,u=(n,v)=>gl.uniform1f(k.u(n),v);if(K<1)water.step(dt);u('L',L);u('K',K);u('Q',lx(K===n?n:n-1));u('Qn',lx(n));u('Dim',dim);u('Wake',calm&&ready?1:ss(900,2600,age));gl.uniform4fv(k.u('D'),water.D);gl.uniform3fv(k.u('W'),water.W);if(ready)k.draw();
+    if(++frames>45&&q>.55){slow=slow*.95+(dt>.03?.05:0);if(slow>.6){q*=.8;slow=0;frames=0;fit()}}}
+  else if(flat)flat.forEach((m,i)=>m.style.opacity=i===0?dim*(ready?1:0):clamp(K-i+1));
+  show(first,(calm?1:ss(1300,2500,since))*(1-ss(.22,.62,s)));
+  show(says,ss(.98,1.28,s)*(1-ss(A+.02,A+.3,s)));
+  const w=clamp((s-1.38)/1.12)*words.length|0;if(w!==lit){words.forEach((e,i)=>{e.className=i<w?(i>=w-3&&w<words.length?'on':'was'):''});lit=w}
+  vap.forEach(v=>v.style.strokeDashoffset=1-clamp((s-1)/1.6));
+  rooms.forEach((r,i)=>{show(r.e,ss(r.a+.38,r.a+.74,s)*(i<3?1-ss(r.a+LEN+.03,r.a+LEN+.3,s):1));const v=into(i+1);if(r.t!==v){r.t=v;r.d.forEach(d=>d.style.strokeDashoffset=1-v);r.e.classList.toggle('full',v===1)}
+    // the outline is lit where the light is, and keeps a low glow behind it
+    if(r.e.o)for(const g of r.g)g.setAttribute('cx',600*(v+drag*.5)+(i<3?700*ss(r.a+LEN,r.a+LEN+.4,s):0))});
+  const X=K>0&&K<n?vw*(-.45+1.9*(K-n+1)):n?vw*lx(n):vw*.5+L*vw*.36,b=mark.getBoundingClientRect();lamp.setAttribute('cx',(X-b.left)/b.height*945);
+}
+function wake(){if(!raf&&on){last=performance.now();raf=requestAnimationFrame(frame)}}
+document.addEventListener('visibilitychange',wake);
+new IntersectionObserver((e)=>{on=e[e.length-1].isIntersecting;wake()}).observe(stick);
+fit();s=at();wake();
+/* links inside the page close the light and open it again where they lead: nobody is flown past ten screens */
+const veil=$('veil');document.querySelectorAll('a[href^="#"]').forEach((l)=>l.addEventListener('click',(e)=>{const to=$(l.hash.slice(1));if(!to)return;e.preventDefault();veil.classList.add('on');setTimeout(()=>{scrollTo({top:to===$('top')?0:to.offsetTop+(to.offsetParent?.offsetTop||0),behavior:'instant'});s=at();wake();setTimeout(()=>veil.classList.remove('on'),120)},400)}));
+}
+
+/* The wax seal. Held long enough it breaks, the envelope opens, the card comes out and the request is ready in the guest's own mail */
 {
-const p=$('say');p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
-const words=[...p.children],sec=document.querySelector('.say'),pl=[...document.querySelectorAll('.plate')],vap=document.querySelector('.vap'),gaps=[...document.querySelectorAll('.pause')];
-let top,len,vh,at=[],gap=1,w=0,lit=-1,q=0;
-const measure=()=>{w=innerWidth;vh=pl[0].offsetHeight;top=sec.offsetTop;len=sec.offsetHeight-innerHeight;gap=gaps[0].offsetHeight;at=gaps.map(g=>g.offsetTop-vh)};
-const run=()=>{q=0;const y=scrollY,n=Math.round(Math.min(1,Math.max(0,(y-top+vh*.25)/(len*.85+vh*.25)))*words.length);
-if(n!==lit){words.forEach((e,i)=>e.classList.toggle('on',i<n));lit=n}
-vap.style.setProperty('--v',Math.min(1,Math.max(0,(y-top+vh*.4)/(len+vh*.4))).toFixed(4));
-pl.forEach((e,i)=>{const t=Math.min(1,Math.max(0,(y-at[i]+vh*.08)/(gap*.86+vh*.08)));if(e.t!==t){e.t=t;e.style.setProperty('--t',t.toFixed(4));e.classList.toggle('full',t===1)}})};
-measure();run();addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});
-addEventListener('resize',()=>{if(innerWidth!==w){measure();run()}});addEventListener('load',()=>{measure();run()});
-}}
+const $=(i)=>document.getElementById(i),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>clamp((t-a)/(b-a)),io=(k)=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out=(k)=>1-Math.pow(1-k,3);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,HOLD=1200,DONE=4.1;
+const seal=$('seal'),ring=$('ring'),cks=[...document.querySelectorAll('.ck')],env=$('env'),front=$('front'),card=$('card'),flap=$('flap'),lid=$('lid'),whole=$('whole'),L=$('hl'),R=$('hr'),set=$('set'),box=$('letter'),sec=box.closest('.inv'),ask=$('ask'),tell=$('tell'),nm=$('nm'),ct=$('ct'),guest=$('guest'),line=document.querySelector('#txt p'),gleam=$('gleam'),sent=$('sent'),open=$('open'),art=seal.querySelector('svg'),TELL=tell.textContent;
+let held=false,p=0,crack=0,state='sealed',t0=0,last=0,bits=[],raf=0;
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const okName=()=>nm.value.trim().length>1,okContact=()=>{const v=ct.value.trim();return/^\S+@\S+\.\S{2,}$/.test(v)||(/^[+\d\s().\/-]+$/.test(v)&&v.replace(/\D/g,'').length>=7)};
+const check=()=>{const ok=okName()&&okContact();box.classList.toggle('ready',ok&&state==='sealed');if(ok){tell.textContent='Press and hold the seal to send your request.';tell.className=''}if(okName())nm.classList.remove('miss');if(okContact())ct.classList.remove('miss');return ok};
+nm.addEventListener('input',check);ct.addEventListener('input',check);nm.addEventListener('change',check);ct.addEventListener('change',check);
+function pose(t){
+  const W=set.clientWidth,H=set.clientHeight,s=Math.max(0,t),a=180*io(seg(t,.3,1.2)),rise=io(seg(t,1.05,2)),leave=io(seg(t,1.75,2.8));
+  for(const[h,d]of[[L,-1],[R,1]]){h.style.transform=`translate(${d*(10*out(seg(s,0,.25))+34*s)}px,${Math.max(0,520*s*s-18*Math.sin(Math.min(1,s*4)*3.14))}px) rotate(${d*(7*out(seg(s,0,.2))+75*s*s)}deg)`;h.style.opacity=1-seg(s,.7,1)}
+  for(const b of bits){b.e.style.transform=`translate(${b.x+b.vx*s}px,${b.y+b.vy*s+620*s*s}px) rotate(${b.r*s}deg)`;b.e.style.opacity=1-seg(s,.5,.95)}
+  const flat=a<90;flap.style.visibility=flat?'visible':'hidden';lid.style.visibility=flat?'hidden':'visible';card.style.visibility=t>.3?'visible':'hidden';
+  flap.style.transform=`perspective(${W*2.4}px) rotateX(${a}deg)`;flap.style.filter=`brightness(${1+.5*Math.sin(Math.min(a,90)*.0175)}) drop-shadow(0 ${5+a*.2}px ${6+a*.2}px rgba(0,0,0,${.55*(1-Math.min(a,100)/110)}))`;
+  lid.style.transform=`perspective(${W*2.4}px) rotateX(${a-180}deg)`;lid.style.filter=`brightness(${.45+.55*seg(a,90,180)})`;
+  const down=`translate3d(0,${H*1.15*leave}px,0)`;env.style.transform=front.style.transform=down;env.style.opacity=front.style.opacity=1-seg(leave,.45,.92);
+  card.style.transform=`translate3d(0,${-H*.8*rise*(1-leave)}px,0) scale(${.96+.04*leave}) rotate(${-1*Math.sin(leave*3.14)}deg)`;
+  const w=io(seg(t,2.6,3.4));guest.style.clipPath=guest.style.webkitClipPath=`inset(-10% ${100-100*w}% -10% 0)`;line.style.opacity=seg(t,3.2,3.8);gleam.style.backgroundPosition=`${110-120*io(seg(t,2.3,3.9))}% 0`;
+}
+function tick(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;let busy=false;
+  if(state==='sealed'){p=clamp(p+(held?dt*1000/HOLD:-dt*2.6));crack=Math.max(crack,seg(p,.12,1));busy=held||p>0;box.classList.toggle('holding',held);
+    ring.style.strokeDashoffset=1-p;cks.forEach(c=>c.style.strokeDashoffset=1-(c.classList.contains('b2')?seg(crack,.45,1):crack));
+    const j=calm?0:p*p*1.8;seal.style.transform=`translate(calc(-50% + ${(Math.random()-.5)*j}px),calc(-50% + ${(Math.random()-.5)*j}px)) scale(${1-.035*Math.min(1,p*5)})`;if(p>=1)snap(now)}
+  if(state==='opening'){busy=true;let t=(now-t0)/1000;if(calm)t=Math.max(t,2.8);pose(t);if(t>=DONE){state='open';busy=false;finish()}}
+  if(busy)raf=requestAnimationFrame(tick)}
+function letter(){const n=nm.value.trim(),c=ct.value.trim();return'mailto:welcome@fragrart.com?subject='+encodeURIComponent('Invitation request, '+n)+'&body='+encodeURIComponent(`Name: ${n}\r\nContact: ${c}\r\n\r\nI would like to be invited into the world of Fragrart.\r\nThe space I have in mind: `)}
+function snap(now){state='opening';t0=now;held=false;try{navigator.vibrate&&navigator.vibrate([18,30,40])}catch(e){}
+  guest.textContent=nm.value.trim();guest.style.fontSize='';card.style.visibility='visible';const room=guest.parentNode.clientWidth,need=guest.scrollWidth;if(need>room)guest.style.fontSize=15*room/need*.98+'cqw';
+  {const r=set.getBoundingClientRect();if(r.top<r.height*.3||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-Math.max(r.height*.3,(innerHeight-r.height)/2),behavior:calm?'instant':'smooth'})}open.href=letter();whole.style.visibility=art.style.visibility='hidden';L.style.visibility=R.style.visibility='visible';seal.disabled=true;box.classList.remove('ready','holding');sec.classList.add('opening');ask.style.opacity=0;ask.inert=true;box.style.setProperty('--under',ask.offsetHeight+'px');
+  const W=seal.clientWidth;for(let i=0;i<16;i++){const e=document.createElement('i'),z=2+Math.random()*W*.055;e.className='bit';e.style.cssText=`width:${z}px;height:${z*(.6+Math.random()*.6)}px;clip-path:polygon(${Math.random()*30}% 0,100% ${Math.random()*40}%,${60+Math.random()*40}% 100%,0 ${50+Math.random()*50}%)`;front.append(e);bits.push({e,x:(Math.random()-.5)*W*.2,y:(Math.random()-.5)*W*.8,vx:(Math.random()-.5)*230,vy:-60-Math.random()*150,r:(Math.random()-.5)*900})}}
+/* the mail opens by itself when the browser still counts the press as the guest's own; the button is always there */
+function finish(){sec.classList.remove('opening');ask.style.visibility='hidden';sent.classList.add('on');const u=navigator.userActivation;if(!u||u.isActive)open.click()}
+function reset(){bits.forEach(b=>b.e.remove());bits=[];state='sealed';p=crack=0;whole.style.visibility=art.style.visibility='';L.style.visibility=R.style.visibility='';seal.disabled=false;ask.style.opacity='';ask.style.visibility='';ask.inert=false;sent.classList.remove('on');pose(0);check();wake()}
+const press=()=>{if(state!=='sealed')return;if(!check()){const n=okName(),c=okContact();nm.classList.toggle('miss',!n);ct.classList.toggle('miss',!c);tell.className='warn';tell.textContent=!n?'The seal needs your name first.':!ct.value.trim()?'The seal needs an email or a phone number.':'That email or phone number looks incomplete.';return}document.activeElement?.blur?.();held=true;wake()},free=()=>{held=false};
+seal.addEventListener('pointerdown',(e)=>{if(!e.button)press()});for(const n of['pointerup','pointercancel'])addEventListener(n,free);addEventListener('blur',free);
+seal.addEventListener('click',()=>{if(state==='sealed'&&!okName())nm.focus();else if(state==='sealed'&&!okContact())ct.focus()});
+seal.addEventListener('contextmenu',(e)=>e.preventDefault());
+seal.addEventListener('keydown',(e)=>{if((e.key===' '||e.key==='Enter')&&check()){e.preventDefault();held=true;wake()}});seal.addEventListener('keyup',free);
+nm.addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();ct.focus()}});ct.addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();ct.blur();check();set.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}});
+ask.addEventListener('submit',(e)=>e.preventDefault());$('again').addEventListener('click',reset);
+addEventListener('resize',()=>{if(state==='open')pose(9)});
+pose(0);wake();
+}
+
 
 </script></body></html>
