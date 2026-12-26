@@ -1228,7 +1228,7 @@ function tick(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;let bus
   if(state==='sealed'){p=clamp(p+(held?dt*1000/HOLD:-dt*2.6));crack=Math.max(crack,seg(p,.12,1));busy=held||p>0;box.classList.toggle('holding',held);
     ring.style.strokeDashoffset=1-p;cks.forEach(c=>c.style.strokeDashoffset=1-(c.classList.contains('b2')?seg(crack,.45,1):crack));
     const j=calm?0:p*p*1.8;seal.style.transform=`translate(calc(-50% + ${(Math.random()-.5)*j}px),calc(-50% + ${(Math.random()-.5)*j}px)) scale(${1-.035*Math.min(1,p*5)})`;if(p>=1)snap(now)}
-  if(state==='opening'){busy=true;let t=(now-t0)/1000;if(calm)t=Math.max(t,2.8);pose(t);if(t>=DONE){state='open';busy=false;finish()}}
+  if(state==='opening'){busy=true;const t=(now-t0)/1000;pose(t);if(t>=DONE){state='open';busy=false;finish()}}
   if(busy)raf=requestAnimationFrame(tick)}
 function letter(){const n=nm.value.trim(),c=ct.value.trim();return'mailto:welcome@fragrart.com?subject='+encodeURIComponent('Invitation request, '+n)+'&body='+encodeURIComponent(`Name: ${n}\r\nContact: ${c}\r\n\r\nI would like to be invited into the world of Fragrart.\r\nThe space I have in mind: `)}
 function snap(now){state='opening';t0=now;held=false;try{navigator.vibrate&&navigator.vibrate([18,30,40])}catch(e){}
